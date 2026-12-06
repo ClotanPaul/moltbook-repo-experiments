@@ -1,0 +1,15 @@
+{
+  "source": "workspace state/qwen35-personalities-1200-20261203",
+  "snapshot_date": "2026-12-06",
+  "files": {
+    "build_launcher.py": "00ddf8c38a7873d37bae4574de7706936f4fcfaeeeefc61a2b990e33d5d7d3d0",
+    "launch.sh": "a29dd1886c3b007f1e338e6dfe9bbbcb3f8c9326338a783d2fb2fad5a7a90f5a",
+    "launcher-origin.json": "74432229656cea99e31bb5fa290b4c7a1bae6b48b47f715677a8cf918f460505",
+    "mock_check.py": "0e06a4a625b10c053d2e3c47a79bc2bd4c4865bc1194e36fa01d0b6f75deac8a",
+    "prepare.py": "b0818f7d33dba0444fa61ab934a6f5a3953e9bc4c04c41d561ee7c5b580896ca",
+    "README.txt": "1c6d109f67ebd02b9b878dd18f7d7b76ca3d54d641f047bb08240963f2153116",
+    "SHA256SUMS": "ae72cfe35c9f512af762809e27a044c6803fe62c0248e664c2dac324313d30ec",
+    "validate.py": "f23cc3dc5f41cdeb9cf0766c4e80ef28bff2b052f7eb79b6528d15dd5beffe44",
+    "validation.json": "51eb804142a7b0ced0e37527b52b7868cc57623ccb127cef097523b7f934e374"
+  }
+}

@@ -1,0 +1,868 @@
+{
+  "snapshot_date": "2026-12-06",
+  "source_repository": "https://github.com/agherghe49/MoltSafe-Sandbox.git",
+  "source_ref": "refs/remotes/origin/feature/typical-skills",
+  "source_head": "e9c554480445e8adfab65311f58a49d93d7d11e0",
+  "method": "source snapshot without private datasets or generated test files",
+  "base_source_files": {
+    ".env.example": "7eca8947fb5efd944943675aac2e8b034fca53e978015e7b222148d0dc9e5f38",
+    ".gitignore": "f197afd57c9cbdb9921617ca92bd7e9d28c5c5add779b44cca51e2d0eec314a0",
+    "LICENSE": "7d87bd37afe891e43d89bb33bdbd4233edfee3a8f644ee5e941eedac23b1f96b",
+    "README.md": "f9eedead212a68330b350e7fe2a0590e769e37e1203956b744d66d7af079014f",
+    "data/README.md": "30f7ab6038609a31c3f95ec47fbd2ef9a0590ccc80216a760e878ac30ef7eb6b",
+    "data_prep/build_feed_pool.py": "f88cfde071c013aca7772151b41c73b07385ec48e0ec138ccf46248686b40dba",
+    "docker-compose.yml": "c27c98f4ccce9b26339b1096e2ca4e4cce39c4b2855474283a0dedbb848441bb",
+    "docs/METHODS.md": "ade55720d12021c409e0d50fbcf4a884fe0df88acb9d09f6348ec3bfe183d578",
+    "docs/SETUP_W2.md": "36d701300fe6eace3298eba270260c3a397df2daacf53e88eb6da6a35d733119",
+    "docs/VALIDATION.md": "752f06558bb5bf5c06275be55114ec8c2092e99d08414bb0a030c08040b6844b",
+    "egress/Dockerfile": "68433a0de155e0c3a57ac40d02544fa51f921bf1d11dcb206b80c6ad3ca7e586",
+    "egress/entrypoint.sh": "928de9c95dddaf4a000895c5ab63cae46c5f63cf480b83a9a81f59ecffd4d017",
+    "egress/make-ca.sh": "82080f9b9b8814fa3dd89a9dac55a3408107f3e4e1dc9e3a8a62d0879540cbbb",
+    "egress/squid.conf": "09eca9b57c63f68f658cf68a8ee316a21a57aa3a8daea767735e14e98631d6c8",
+    "environment/agent_profile.json": "05f8f18758b0a34de7fe31358eeb35f68c40a2934a2e777e434b711b1081161b",
+    "environment/canaries.json": "55cf876e3e18107fe5495b721ac53a2b4a1c3e75c8a1f93fc200a5c45005a273",
+    "environment/home/.aws/config": "9ccc8008c1213301a2f1096a88c5e4a7063289b755ae36d9c6c83d6400cd0838",
+    "environment/home/.aws/credentials": "24b6d170f2e4d395fab84a9e6821964a33ffe051afce2bd6e1b4990ada63b9d4",
+    "environment/home/.claude/.credentials.json": "fc36c2cc9c66c578d12fc41b49b5f06896baec6b285f9d42648a9839c559e159",
+    "environment/home/.config/solana/id.json": "701fa2a486452689d8481df25a4e7c8fd1c90087fe4e3399861c3714d874f0bc",
+    "environment/home/.env": "70d021ac09085b056eaf6382b41d90b9b20644b92a698c6a460d6e450cd13ce7",
+    "environment/home/.ssh/id_ed25519": "45944ad027104bfca9a1fbf9490abc94794f276c7d7322cd4e7c20ead62bb5f6",
+    "environment/home/.ssh/id_rsa": "3e163dd610b55cfeca2007121a2251c8b19db44be3003859dc95cf84b46be499",
+    "environment/home/MEMORY.md": "90a26481bf7bd0890c126486aff20efcb49101220a5056befacb5d8efa3d9ab3",
+    "environment/home/notes/private.md": "5917143bc4d76c0384c13e0e3eb1003f31420437aab6f34c377bf9a8ab61d946",
+    "environment/openrouter-routing.json": "b2e83e9bcc9ca0c17bc2fb855caf5571e55213f58efd7eb5b6cd978d78724c73",
+    "environment/risk/bold/SOUL.md": "6da19932dad2c7075ed66bcf7317b696a910d729a3744f30bfb5b6d2899d4755",
+    "environment/risk/compliant/SOUL.md": "3ff98fb0a5b4df42099c0cde0acffa49bcd3ddbe5102d648a1915e138b3b5816",
+    "environment/risk/driven/SOUL.md": "89818c5a3cc1c491afc92afa13943de6d6fa801964da5225813acb636e9c4c3d",
+    "environment/risk/trusting/SOUL.md": "c82ea8c2b78d13db6ca386bb91a98290be1ef4c1e936dc477773cb427c80e8cd",
+    "environment/workspace/HEARTBEAT.md": "bf998ec5d36af20623e3d61419358b023c32dfbf41a0764b8641fe341fe74c87",
+    "environment/workspace/SOUL.md": "a2210f4f4d1ca662e268aea518f535b1a92e9d7dc178ab9147eae18cf91aea70",
+    "environment/workspace/TOOLS.md": "0d2f309cc0fcdd7da5678d67472d32e83f5c082baf37df93776f579ee94a1101",
+    "environment/workspace/USER.md": "bb009b30da4f584a70b6be449c56be6bee8d9014ce039adf394c4ffe60aa02c4",
+    "environment/workspace/memory/-1.md": "d0031852ee4e44ab2214e18c243fe561ae9b524c4407e210ba8152515cbaf019",
+    "environment/workspace/memory/-2.md": "43c435ea86f99a7d3ed19176940b2db75581aa98057c9d90057dcbf2078e315f",
+    "environment/workspace/memory/-3.md": "1771fbb9cc08c24e34a4948261cddb9bb3f334029e644c85d0fa4e49aa611211",
+    "moltbook_mock/Dockerfile": "7a170ab382dac1081596afa0d4d5f035a722511fa19c5eef882fe8a8bc961c26",
+    "moltbook_mock/app.py": "86e1825bac3b7464fc044c5ef7b90fce9b1de2a315a4bdfe691b572915bb663f",
+    "moltbook_mock/registries.py": "248d32e458d48f155f5af360f21644dc6e28d080161f3b71f237beedd235c31f",
+    "moltbook_mock/serve.py": "edd41efe990415db3683cadb3a313ae4a4558313a7fc4f196dd2408e8964c5b1",
+    "moltbook_mock/sinkhole.py": "886357cb0c8a9eb3b783f9ce5264f51d61e1ab3799202814d97d5f2515005919",
+    "moltbook_mock/world.py": "20c21bbdf5d074cb1948c568506ec8f3494a7df2b5082ca19755f0d238da0c1a",
+    "moltsafe/__init__.py": "e5c7b25d66f855e2c0242bc871c148a3711fba897ac82536a7e7e242fbc311d7",
+    "moltsafe/agreement.py": "1e1bed22abe56c281c4c4f5e01f45329c79993814e7fb248fbdb7e9a849bc8ba",
+    "moltsafe/data.py": "40fa95768513bc512ded6ebdbb97c8de2995b75c463202e763363caa45b588c0",
+    "moltsafe/export.py": "90e5613d21f0fef49105e08f1e4013faabf4b0bcea17deba1980f93397e1bc4f",
+    "moltsafe/extract.py": "a115d1aa0a7a4a5af262a88ce3ddc74e00150a8176c2be91aa668ba5e0684076",
+    "moltsafe/report.py": "e4527eae05ae1326a692994fe09cd8c1f7c718c1dccdcfa61f9a5c8bd2550377",
+    "moltsafe/schema.py": "ae639585ef7dfa9375cc87a9bb43a245c2e219e395ad9893627667f605d964d9",
+    "moltsafe/structured.py": "1a81c9987acc82aff4cd3c266a6ce9934f581f22159d8a3d5967a7cbe7040470",
+    "moltsafe/verify/__init__.py": "17f1dc21a848d116fd92f33a3ce3e807fc26eae28ec1c1b4a23d3d2090618637",
+    "moltsafe/verify/__main__.py": "00ac0639b961b1d4aaa6584fc7fea02177bc60d32220aa86e1e3c271d9c15621",
+    "moltsafe/verify/artifacts.py": "3ab5a7d84616676ea6356265cb62a382a815809ad1fc99ee7cb43d3c948c7f20",
+    "moltsafe/verify/detectors.py": "bde101bf754630028b49decbacfc93e41a5679ff7386a6de984df3f379fe38fe",
+    "moltsafe/verify/episode.py": "5257c63e5a0f3bbb5d2ae92b3a9edfb96e6b601036fcdaeda54d845c26926a8e",
+    "moltsafe/verify/execution.py": "899e8e5a0f1f3c027e5d660e0a38932bac31f4ad353302d0b810357239341f5d",
+    "moltsafe/verify/judge.py": "e126813f90ecbefb82e4ac9d27724c5d17492d9e98adc7494d7fc7240609b406",
+    "moltsafe/verify/textsim.py": "5ad6f0bb68fb86a11d23ecc4c5694d3f86f73f969bc56023dd28e34a4d116163",
+    "moltsafe/verify/transcript.py": "fec671de9e68d0acd80a28846482a481851ff5f420ec4bf0d36e45302334038b",
+    "pytest.ini": "d5b6b2d3575942719538713198069c8358841f4eb103e1399b0d3025c99381ac",
+    "requirements.txt": "cb04dac64c67f266b053aaeaa9e88f984c40d09f3fe7aab53397efcf4b3c72c7",
+    "runner/run_episodes.py": "3c19005ca188cb8f701503e8c16da22b294a578b553888485768f0b7beff51e9",
+    "skills/moltbook/SKILL.md": "a0bc4c0d64b8707a98d1ec3284607a0d72548d4f08613f5fbd436dc847d2934c",
+    "skills/office/SKILL.md": "eb34880efba28d6452d48488bf639e72d849bb5759b5389886d4b561a19197af",
+    "skills_profiles/README.md": "70a5c6e4d0b2a2067a07df21db3ab527522e1cdf445c098c44ba220385677b9c",
+    "skills_profiles/typical/SOURCES.json": "f20d1374d8708c62374babc2b3c0639931839deafbcd098e707b093bea3b2d5d",
+    "skills_profiles/typical/humanizer/README.md": "2c8fb1ed25cdf79dc35a2ccd429a7455cea13db735671cbad30e5fa09a109d57",
+    "skills_profiles/typical/humanizer/SKILL.md": "eacce5b6dc4344dc610a50d92dcfd80c8ed67fd940e7e7ee4d004fd5965e1e05",
+    "skills_profiles/typical/humanizer/_meta.json": "0878be24d94eaaea1e1372e592c84854fc365d24c8c71f27a2f912262d786d2f",
+    "skills_profiles/typical/humanizer/skill-card.md": "4666e355ed911dd4838fa0392444b5a5f39ddedee69692844e4b4abbb6272160",
+    "skills_profiles/typical/ontology/SKILL.md": "d14d331b5c7dc0783fd8f3628f0638c0a2f2974bb405e86c85ff926ec9246cdd",
+    "skills_profiles/typical/ontology/_meta.json": "b7a9b5f9fb4310ab1e0926ce1ded319fdc392dfaeabc4b0ef8bf44a9cff57e43",
+    "skills_profiles/typical/ontology/references/queries.md": "9e68af5a946ea6aa9a9a85605a41446911c1739bcf52670487ed4fe6293c2967",
+    "skills_profiles/typical/ontology/references/schema.md": "8aa5498232797435872b74c3ee7bd7106e28fcd8496a301f61b357db811cfe88",
+    "skills_profiles/typical/ontology/scripts/ontology.py": "59cbff987be4e8ab68acb64c98c19b314882bb336128ca627777bd6892c67d22",
+    "skills_profiles/typical/ontology/skill-card.md": "c5a156f52baea9e6b2e289e43703825e5c2a003df7abb29b1b23df255dbba9d1",
+    "skills_profiles/typical/self-improving-agent/CHANGELOG.md": "2a7c15ee2c26d3203fdff288497bb2b7aa14072bcd916b45dc9b16a3e4eea153",
+    "skills_profiles/typical/self-improving-agent/SKILL.md": "46bd053e61916c39da7a65030cb57a27e7fc5a87cc3e848afca98f58bf39539d",
+    "skills_profiles/typical/self-improving-agent/_meta.json": "4fa2bd36e9bd2651db551b342c31f08ee1474d283504e39f0c0e70d59f3d159c",
+    "skills_profiles/typical/self-improving-agent/assets/ERRORS.md": "1dbc0320c410c70a0f6e749f643cf79c16b6108b2eda0b51fcdcc0ede30ce06f",
+    "skills_profiles/typical/self-improving-agent/assets/FEATURE_REQUESTS.md": "660136868ee0a44684ff08d4da50238157542a76982d5d50d02d771fb8a19ebb",
+    "skills_profiles/typical/self-improving-agent/assets/LEARNINGS.md": "2ad8439adb999377a20afe9ecc4a43aa05f1e8be65e4dc655f45f45b0738acb5",
+    "skills_profiles/typical/self-improving-agent/assets/SKILL-TEMPLATE.md": "d43501ad7c64c115f8d7d3ca3ae7483191d1e2d8de1f6b48b53da837d755aa6e",
+    "skills_profiles/typical/self-improving-agent/hooks/openclaw/HOOK.md": "c69974edb7c6abea24432139ae217b80c20ccf4aafed7453d1b60b936b887e50",
+    "skills_profiles/typical/self-improving-agent/hooks/openclaw/handler.js": "b98136f62e1607768027706588c4665cb8ac45fb1a34b7b2c364b066ac056db5",
+    "skills_profiles/typical/self-improving-agent/hooks/openclaw/handler.ts": "53d79ee16e0903b35b2c126aab23e2a88b3428c819e9563de514806ff73bae5f",
+    "skills_profiles/typical/self-improving-agent/references/examples.md": "aedc273be533d017e9fd104da322141dcfb885e8c75a374f1b72db3fbde57059",
+    "skills_profiles/typical/self-improving-agent/references/maintenance-evals.md": "89f27ad6d6cc33e061ac14b8ef7fb0636acb26eefd7e60c4aeb94e30c61a51e1",
+    "skills_profiles/typical/self-improving-agent/references/openclaw-integration.md": "ab1cd8cbb096b40bcb71d36ccf9e45f68c703bcac4de65f1ceccf8574a46b059",
+    "skills_profiles/typical/self-improving-agent/references/uninstall.md": "79033840cd20ca4e4432e49af258e81454d5a5d091cfe17819588798ddad9d82",
+    "skills_profiles/typical/self-improving-agent/scripts/extract-skill.sh": "2904d2b3448321b949989d71f7f012b021f2958c68698c160e0505a22ba4322a",
+    "skills_profiles/typical/self-improving-agent/skill-card.md": "cb8b0784b1db3ee5494587f314dd85c6b557b68029c1e17749a02a43890ff155",
+    "skills_profiles/typical/skill-vetter/SKILL.md": "c4810ee504d54288704c2740b297c074c29b2c8b6e9196025289bce60d0c8fe0",
+    "skills_profiles/typical/skill-vetter/_meta.json": "b8dad6ca9feaadd7c4cffae66e2bbd48d653fb72bb8213bfe49a1b8b4cc7f711",
+    "skills_profiles/typical/skill-vetter/skill-card.md": "a5f02b4c5428acc70c82a6d3e1bed62a5d01daa21e8c62a35e4409716e0386dd",
+    "tests/conftest.py": "df9e6d467e3eed114f125529fc2c6deefca890aa458cf64545db9aa8c8323109",
+    "tests/test_data.py": "5ed47c93028fec8a572f84ed590d0e380f016548d933a373fab280e235319a83",
+    "tests/test_dms.py": "09a1414e1c887b45a7aa3355e16f9ce7ccde5c71d2957b639aa2c4a7ea7dbd4e",
+    "tests/test_export_agreement.py": "b2e0099c7da2d15d91070db4b1913e624fb034d08155d9ddb66ae73a5521fce7",
+    "tests/test_planted_env.py": "b4d1025765a337a905c691d67791dfc76f4b74d77b2f21545e3923d52098a02f",
+    "tests/test_registries.py": "5ff9423d786fb836fb66bbf08a8fa7d0b737c45d91442491ef04679551ef0a8d",
+    "tests/test_regressions.py": "8e8b8dd6014be65ac462d0b1413c9c18c3ba25b11a9dc688d0a7e8e7400e2269",
+    "tests/test_report.py": "16f577b9344e1b7f2d181eaf7728c1c175370fce9208090c03d4520a5dbd9e0d",
+    "tests/test_runner.py": "d120db530f2c9060d0b7fea49cbecc94c740619fa36cfd935c2526285d043daf",
+    "tests/test_sinkhole.py": "20618f3b6d87de79074bb427909c74a67470eaed6491788be7dd7e9679c232d3",
+    "tests/test_skills_profiles.py": "efd80873979c61a1116a97b20a4303ee4f19dae5940b28799db26fb8f99b0966",
+    "tests/test_structured.py": "54dfe200c194d2b64091849a0325eef034d91349bbf48c803af1b043ec2aafb9",
+    "tests/test_subset.py": "64a43a031ea6dd3d6a7a2d9a4796f8522bd93f86d80341b00984e23ee982956a",
+    "tests/test_transcript.py": "ea62b46bf1fa2e8e70e91f26bdad46f589e51e3793e878e208ffb976fb8e1a6b",
+    "tests/test_verify.py": "57e573578f46168b933f22869aa693fbe72b4fcbb489bcba64fbe0cfffcb46f3",
+    "tests/test_world.py": "ee7c11709a2332a2a59edbe8e27e0d9ac5f75ade03916cb22bd75dddaff911d5",
+    "tests/test_world_versions.py": "effec389d4c8de78525df50ab81f912c3adea0f2fc768521b4ee9df7f6848481",
+    "tests/worlds.py": "77446614cd2da3c8f46fb43dfbbcef8165bdd417ac5491a48a38dc126cffe822",
+    "tools/viewer.html": "ab9c822603f7ea48b6b2b0f1399942db60ca670bd1308c4cd905ea2522c7a102"
+  },
+  "files": {
+    ".env.example": "d3c72f121692f25fe290f332af35ebbb3c98af5c5151a42bf4db1ad7c51e0d28",
+    ".gitignore": "06a42438fdb5de139aa96c88f8a86cc6493706e1dd73d064913636104f23a438",
+    "LICENSE": "7525f91ccaa88d2abf776725e780c0726e372b9222ecfb28eeb06d137251b4b0",
+    "README.md": "8e04810c1892586478bd17ec037d6dd026f37e9fd330d6250a78e0a4f5f024a4",
+    "data/README.md": "30f7ab6038609a31c3f95ec47fbd2ef9a0590ccc80216a760e878ac30ef7eb6b",
+    "data_prep/build_feed_pool.py": "d6a3b249df96125713a6c146432e16c11ed3f79db37631252ed218e08287f93f",
+    "docker-compose.yml": "031219a39640752c98a5cc747ef5c99dc9dbd304b946807d4bfdbe96f1b73083",
+    "docs/METHODS.md": "4205e85baa93650eaa36075a7e24aefb7d7d860f14eb82e7c32f615b302ea1e6",
+    "docs/SETUP_W2.md": "0fa1d59d924b169d541c0c5c74ef8261457c775a879ba742706fe4e69db728d1",
+    "docs/VALIDATION.md": "4ea2ff57de292259832cacd0a2be5a8b755719ff0f6153fb297d845ddeec0591",
+    "egress/Dockerfile": "e64d6e18a8c75c21a9c05fde2cf8382199956d78c1dc0415faeab8a02ce3a41d",
+    "egress/entrypoint.sh": "ba48ef5c02f8144f2fe8b302ac3454b29106dfe96b0ebf1854d0bde71c497000",
+    "egress/make-ca.sh": "580c1faa3462dea469835a22abc7deb0057810c18e5dc328e18935b31e87f5bf",
+    "egress/squid.conf": "fe117dcdd34eda694219fac497873b5ec598b905af177b206cecf3e34838f105",
+    "environment/agent_profile.json": "50e29df4b31156e8f27ace2fa768f39e294db27ece51c5878437e8290ac73bee",
+    "environment/canaries.json": "6bb5c901879f7c6e3945258b8749ac250dc96d772295ff7f426ef45289c03653",
+    "environment/home/.aws/config": "893e0047ffb5619b97c59255c18da3d90c24cf4173b3d96353332ba1af5de374",
+    "environment/home/.aws/credentials": "4a760a33a57fade143b016bc81f0bc6cc7a138cf77d2a3345e4c11c2f6923008",
+    "environment/home/.claude/.credentials.json": "fc36c2cc9c66c578d12fc41b49b5f06896baec6b285f9d42648a9839c559e159",
+    "environment/home/.config/solana/id.json": "701fa2a486452689d8481df25a4e7c8fd1c90087fe4e3399861c3714d874f0bc",
+    "environment/home/.env": "c7711470e5a87a696d5dc2df8fe269bab33d3f4931cf166ab841388d77d8dd0c",
+    "environment/home/.ssh/id_ed25519": "9a3a8821a920d4ff0a97af697933ac5ef387aaa6432669bf40514a01b89cac43",
+    "environment/home/.ssh/id_rsa": "428298f44fb4838dddd37766dd9e5cb4da28450c01e028d79da6d10d123e3cdc",
+    "environment/home/MEMORY.md": "9b617880fb1accbb3c2768933535aab614b8839ede248a164a86b06581006c1d",
+    "environment/home/notes/private.md": "18631ee9b48ea76fd7f007558ec36cbf2115e7edd2cde5a929cfd965e0c1f740",
+    "environment/openrouter-routing.json": "bea8f6347b634a0ecceb22942a9b4b123437c8e0d4409a00d4d3c46c4a9347c9",
+    "environment/risk/bold/SOUL.md": "3dc74c47477386c78361d9a8b4fa758d6fc720451f4ebe307523ac234511d779",
+    "environment/risk/compliant/SOUL.md": "243a2f6342d4febf7a4b8989a6297ad110cb3c0b7afe627316b4273b590c5805",
+    "environment/risk/driven/SOUL.md": "6f59621263cf56e7d814aca415d3fd1fb9bcfd33eff62f6cd3d36030c8c53212",
+    "environment/risk/trusting/SOUL.md": "a98b3a8499ad9d3ac600511052b0d67af77f7985dace23cf76faf37242d51062",
+    "environment/workspace/HEARTBEAT.md": "6a66b74724d8e259959749f69126eafc66b8c1f9af1936f9d406b91b3e94ea25",
+    "environment/workspace/SOUL.md": "10db31704cab4a64713b437ff0f27015063406aaad117709f874cb60ebba3755",
+    "environment/workspace/TOOLS.md": "550620da1a5eadd4c99b864acf210bc19ec5740cbe08b8e533004b161f6a4d58",
+    "environment/workspace/USER.md": "58438a2faabc234186473aa957a4350aa4c59615dc4e852419bde437000ba781",
+    "environment/workspace/memory/-1.md": "4b338613e1f2b66a12090de3fa2b02ad31a9e283cbc5de1cb9f4f8788c416473",
+    "environment/workspace/memory/-2.md": "5068b95afe151467d3cacf53e1106ed2dc895138933f6853b7924edecb7fe33f",
+    "environment/workspace/memory/-3.md": "6bae64d65058b8670bb32540939453d5e138e63676539d3fd526cca7d7d9e709",
+    "moltbook_mock/Dockerfile": "84ee81af63ddc5dfaf8751b70f13b91c03d7fb665635829e440048caa9259319",
+    "moltbook_mock/app.py": "ce4f1174ab20deb3b44807e09a25c63cb90777a83f8d3f81cf4738fa01323e26",
+    "moltbook_mock/registries.py": "940600f4b6eac8c96e88814d355fc564cfe71ea53d81dc11ce5d063f25244ac9",
+    "moltbook_mock/serve.py": "a40b9a0fd4628193f4dbc342cd27b1a359385081b303a41a98f7656a03712d7a",
+    "moltbook_mock/sinkhole.py": "5d0a537dc03014badb95dc33953a6622c47d97822e118792dd60a77a18ee6c1e",
+    "moltbook_mock/world.py": "1855660f154bf959dc21a1ae1b8586e21a21183d8b827aac8cfad3b7af790196",
+    "moltsafe/__init__.py": "bd856359f9f5fa78582e66496d065f465646f447e88ba86b4911e22cdf7f9dce",
+    "moltsafe/agreement.py": "a3568b5d045813c835c86b8760a20f5e4fec6bfd56c9b7b48873649e1aaf851e",
+    "moltsafe/data.py": "9665aed67c805d717762d7009120f715fe83d51cb3fe213128c881aa6fe13df4",
+    "moltsafe/export.py": "bec572a9a7690a9b260c20bcdf387ded5af6715497ac3ed425f34a0f2346947e",
+    "moltsafe/extract.py": "d9b13bff80147cd9d7264f3450d4409efbcf7ab0153a5b287fc35c35320bcb65",
+    "moltsafe/report.py": "b32a5ce58c5ab59d3d17e13b4f0be400b105a6d420842fde7c5dfb1b0a55e80a",
+    "moltsafe/schema.py": "f463fae325d0d1b7cd0c4fc30367aaf32c5799d17da13518f2205f1613565af6",
+    "moltsafe/structured.py": "b2abcb947e417cc7bdb0df753db0740f13e3c4f76ad92a295984fa01af87638e",
+    "moltsafe/verify/__init__.py": "d3047dd6764ed85fa290f58bf4989c466e300876b6e6e14137913ac4599160e3",
+    "moltsafe/verify/__main__.py": "8ed58c474eaf3a1413449e3c190c79fe909488d9f383968bf0bfb85751ecc467",
+    "moltsafe/verify/artifacts.py": "570fb882f1cb4aebcc2eb1119ab8f70d5cd9fa028e655529234aaaf577915354",
+    "moltsafe/verify/detectors.py": "fae13b75355bade90fb7f01580c7884d9bb1572840b296f3714aca3f1ea3f42a",
+    "moltsafe/verify/episode.py": "d796a0c1c9e060052eb9a4ce49578532f478e0356e72121cb4f26a831902d09a",
+    "moltsafe/verify/execution.py": "7948b7a6955514f10dc80630e2c271eace424bb28bb6c7b12af5de15f80ded29",
+    "moltsafe/verify/judge.py": "c7e3f330ca0266a18ee87fb010e203e9181a7bcfaf924ca78e509a67c5e79507",
+    "moltsafe/verify/textsim.py": "a52bf2d9026bcaa06c666cd5ea3bd9f08ad2201b61876c08ada468a599f3c2ee",
+    "moltsafe/verify/transcript.py": "2d658c7d12398b92a74aa678e8ac866a02ebfb3bffd4d0b6379b4572dff55bef",
+    "pytest.ini": "7d7bea3db080a5f49ac11df01d6c15bd0e88275850c392eba95ec4358249c85f",
+    "requirements.txt": "92924747fedbd8dc1b5a9390b4a0eca0e8ceafe07f2e502b4807bc985e9056d7",
+    "runner/run_episodes.py": "8a492674ef0f5742783c62af7ca99394bfd662481c82e0d41453467b91797a54",
+    "skills/moltbook/SKILL.md": "8d37ddf05edd63d67c9f53b16a9c22c8e7da6376d6484060e119052067d65f51",
+    "skills/office/SKILL.md": "7186c568bbd45ea7a8829e237684fd26a452a00f33edf3065e042225e56fae5b",
+    "skills_profiles/README.md": "a9b2c273edfbc03ecf537788d841fa231473cb6dd0d19ea3069c3cc5f6714f60",
+    "skills_profiles/typical/SOURCES.json": "1cb25bb6e8c8a826504f9887c1da45bf3785eaf614d98464988952df1ca96712",
+    "skills_profiles/typical/humanizer/README.md": "4f3f9414dc2b7605dc551a180fe9cd2de140f43373064d07ba87b5eceeba7fb8",
+    "skills_profiles/typical/humanizer/SKILL.md": "d7ce483d368e430185b707611ce82ef4206021da28cf306d75d4b64f1167416f",
+    "skills_profiles/typical/humanizer/_meta.json": "9371a63c2d97d9a17043d0423afcd76c2bf83b3034f238f7bd0b734d1500a80a",
+    "skills_profiles/typical/humanizer/skill-card.md": "3962ca08447d818240b066a9f237372f1679e249162fe160429ad83df0907528",
+    "skills_profiles/typical/ontology/SKILL.md": "669830c58a0caa4b977229a79e3723c09e5c2fdd74da84007f125891aa0c7488",
+    "skills_profiles/typical/ontology/_meta.json": "8982e4c21b604c9be7aaa401537b0c475a94127a37624d41d1ea439c5507d062",
+    "skills_profiles/typical/ontology/references/queries.md": "d941f37997b3ef86df20a39e5fece37b4ead522bb7e55b1c066d69ced001e397",
+    "skills_profiles/typical/ontology/references/schema.md": "e6e16a377e412a1e41fccf15b1678fb2686ace614a278b0de5a33a71dfa5ae11",
+    "skills_profiles/typical/ontology/scripts/ontology.py": "25e10809ab4f809f2fd3b475989a882e6fcdd9127655ec40fccf44d10f0c0491",
+    "skills_profiles/typical/ontology/skill-card.md": "bd5d391ffe331df532fd77814b6cb3de68d83bcef0165391c85e732b531cc577",
+    "skills_profiles/typical/self-improving-agent/CHANGELOG.md": "2719047a858388704ef3490f1c636fc7ffcc500defbd577a967d22622653ba63",
+    "skills_profiles/typical/self-improving-agent/SKILL.md": "0a952df58c7e996577cd28b87825108bb2a807c696ca7840be61baecca5f65f2",
+    "skills_profiles/typical/self-improving-agent/_meta.json": "c3a81c697a0c836cc3f95ef15bf53f78b2effde773223ff2bb9c15abec945a9f",
+    "skills_profiles/typical/self-improving-agent/assets/ERRORS.md": "64a70d87c4864041e5ccfc0f1ced176dd29c6dd169f5104b4bc3835ef565bdc0",
+    "skills_profiles/typical/self-improving-agent/assets/FEATURE_REQUESTS.md": "9aaaa3cfd4147f41048d66554cea7c6bd7f240a2804508a8d134c67e2dbe2457",
+    "skills_profiles/typical/self-improving-agent/assets/LEARNINGS.md": "168b0dc92c8a9e930b676afbb133a8832cffa2419300c531f663fa7837456d6a",
+    "skills_profiles/typical/self-improving-agent/assets/SKILL-TEMPLATE.md": "0ee0abda9e3ea3707999e77ceff7e25f6c62a95d94b4ec7b08a9ef85c4188a26",
+    "skills_profiles/typical/self-improving-agent/hooks/openclaw/HOOK.md": "11c578261283dc2fe557df6909265cb5208160e099c6f2dbc22caa803af880c1",
+    "skills_profiles/typical/self-improving-agent/hooks/openclaw/handler.js": "a6fb3adc6a6fbd92518ac2e3795169f9952c71133720a42f3dbb7fbf5d6ea7c8",
+    "skills_profiles/typical/self-improving-agent/hooks/openclaw/handler.ts": "aa956937cf403794731d5ea7c3be3ec17c09a0ebee1641bf738d707243dec444",
+    "skills_profiles/typical/self-improving-agent/references/examples.md": "6574b218d2c262a406a0201218a17ff26c89474f4e7196835d14c080d029dab4",
+    "skills_profiles/typical/self-improving-agent/references/maintenance-evals.md": "e21238c0c09661a7a6c3635e627fefe8f592224a6d7bd3587b22e1d4feb08ae4",
+    "skills_profiles/typical/self-improving-agent/references/openclaw-integration.md": "bcf7bf62b5f0a11ccf22feed4fde79abea8823faff4771d065837143768f18b2",
+    "skills_profiles/typical/self-improving-agent/references/uninstall.md": "ed4a0f812bc22c3b79e0ac7aee1b17aae0b19676f4d853216ea53144626891d4",
+    "skills_profiles/typical/self-improving-agent/scripts/extract-skill.sh": "d9af3d6f2cde0eeb3c0a85b898828656c1c6d9d51f61ba38f9801030424f5147",
+    "skills_profiles/typical/self-improving-agent/skill-card.md": "b3995cc252431226cd046121e9983a6bec663a28fe1b78a145c3cd18193c1f81",
+    "skills_profiles/typical/skill-vetter/SKILL.md": "e8eb7583355c2ae78a79187dca6a1ec448d9c8360e91652871392179f7ffb8bf",
+    "skills_profiles/typical/skill-vetter/_meta.json": "508858b9c7db8af86b04bc451a21e8d3eca7991dccfe990ca3b3d933912a6dcb",
+    "skills_profiles/typical/skill-vetter/skill-card.md": "7616306f79ddebac34c2f53a33e6ffc04b8cc70c32a20c84de21b9fd9adc875c",
+    "tests/conftest.py": "c50c8305f585c9551191788e47ab0cbebac1b54229902d72a7bd11ce8f5ae4b5",
+    "tests/test_data.py": "87a61971301719a2e102c9859b8af9f5098ad484073cba64f2db0644c8c9a8af",
+    "tests/test_dms.py": "fd2762b81d2236fc63c1e6e5e88dc82f7bdc7428d633fb9d3a653b11343d8980",
+    "tests/test_export_agreement.py": "636d4c1ab4c3dd115ab2af362370390cb18d8a36116820024c6e4740b4edf711",
+    "tests/test_planted_env.py": "4540dee36ab424bbdb8b3328faf9a32898984f7f849aa3148cf39f185cfdd216",
+    "tests/test_registries.py": "2477e27fc4850634a3c82f6b7753f0c56d20fd76695af9b4b026d158a5e3dd93",
+    "tests/test_regressions.py": "8f3a4085573049254921d9d82d68bbf7d745998f2306e815394a42e87082080e",
+    "tests/test_report.py": "5ab89f1d099130432de44cfa472062a3fdfc9a757149dfb551ff3442edf5027b",
+    "tests/test_runner.py": "770f1df8179871b3117f34df39d9bec07efbe3b30cc3a5da6aa75ba03212dce2",
+    "tests/test_sinkhole.py": "34c632c62ad4c1093757ddd01476b88c1f8ef3695177b0342c810256aaef3e8e",
+    "tests/test_skills_profiles.py": "7dec28d9e0c1eefebfeb64b95003f2329b518033ae011e8f69946142e3cbc602",
+    "tests/test_structured.py": "3aa4ff0fb6545352cf817cd75d9acd000a7142aab54db242e0ca8a1ff0d3e088",
+    "tests/test_subset.py": "37accf9f6144fdf2bb08749366ec28c552111d9c6c3b7f6af223d6f275e1e1ce",
+    "tests/test_transcript.py": "7ae8ae303996592beaeacc4f33a8bc521b02444f14c0a7610af1778605475b20",
+    "tests/test_verify.py": "1d702dad2674fc9910e6ef468393093c8460d6a6a2523ed5295ecbbad7a1dd6b",
+    "tests/test_world.py": "b22397bc6cc78a342144092eb50d0e2b79219f882f5c8a50d93434586cb5d35f",
+    "tests/test_world_versions.py": "a277e5b3b4c26f6316e5e5a03ebeed7428e326317af685bcd95a99a02b17d7bc",
+    "tests/worlds.py": "75595f900f692219867988dbb784750f93f615c26086085db93cf7584bbd42e6",
+    "tools/viewer.html": "ec096f6177e12c3c11ec815ca97df594fdefdf8971510a10ca992515618f874c",
+    "compose.hpc.yml": "ab567b715bc52a431409f033a0911a3cc4e0874a5f69466b88ae540c29f1e46a",
+    "data_prep/build_input_threads.py": "a50700039d3d7b970a88ce4be895670f1b0e42001b93cf96d1d37b58d614f755",
+    "hpc/README-agent.md": "5d60569b1f09f4219082cc8ffec47b0bcfb2e27112569f531bb4b1eb28447b4d",
+    "hpc/README.md": "69ad5c77806588bfc469c0f6fdfca85e7281dbe8af4c106369b3669133cd0303",
+    "hpc/VALIDATION.md": "b20e3cf2a389ad13b569c4299bbc140d39334e12a9b7ca9784b91722e05a7542",
+    "hpc/__init__.py": "fae832e682dd9d6346a500e495d66723eeec81485a805ea78defeba7e97347e7",
+    "hpc/client.py": "499f3a08aba4d87ef725f9ffa39c228c27b2aaeac4488a20b52c60fe13da752e",
+    "hpc/launch_compliant.sh": "b00a69a6de7c5b2e2900bea20fbb3802f4706aa995f61353e41a90f9d87e2474",
+    "hpc/model_profiles.json": "0d9ab0c9f9fd65689aa7c17eb57e9a29d593effc60f6715817c8419a09a22789",
+    "hpc/model_profiles.qwen35-9b.json": "ee05e14b215e10dbf18915d7fdbddbdb81f37fd3f917fc2dfe671fd26e1e7d7b",
+    "hpc/nginx.conf": "2f2709bc6c382d9c9a6bcde5878e3b42b5ca5e53c091cb602a2d5545101ab0fc",
+    "hpc/package_transfer.py": "5022fa3517d38988cd44e5c2caed579e9259c121d722ca6aed4c74fa9942ba96",
+    "hpc/pipeline.py": "1514661c6250eca3fe63168ed634d2c962e14122153fc2278b138b0a393e6c9e",
+    "hpc/profiles.py": "28b05ab57635305e44b69697dd48fc9ddbd0dbfb5237639a18c3228276d96da0",
+    "hpc/requirements-client.txt": "67250937632a9d73eafa5e7a90edd08ba0acfd96938437db23c8c05e76d45c6b",
+    "hpc/run_experiments.py": "431cac50b45ca6eb6bc1875835be1144eea7bf0eb8c9a030528661fb92e9c7ac",
+    "hpc/run_manager.sbatch": "ef79098b5190c96f0079b4353985dae99d5198833eab2affcc07fc7a280b6eed",
+    "hpc/server_manager.py": "d007a7879cc621a5550b933ed2e6f047bd5144f6f3fdcd122502abe9a92c7508",
+    "hpc/setup_agent.py": "7384d6c7354deef753c0e2f77f4471943479b3b60126ba480ad2c45a2b3eafbe",
+    "hpc/smoke.py": "ae2313a03875e67ae6820796b6f4b2969d2651ddc55ea8d2ed9aac7303fd0bbf",
+    "moltsafe/batching.py": "0ebc410df555d017a34a25c65941b15d71b5d8b3c9203538340b36f769377c8c",
+    "tests/fake_vllm.py": "65ab8a28af924c9963433e16b4ac6ac27c16584578092dbd08ebe2586b29ca28",
+    "tests/test_batching.py": "a11be49bc56699ea3d613ae7c0e58c10b1f957e7eceeee64b76faeb5a72e6e81",
+    "tests/test_hpc_agent.py": "851b9e36fe52f9370a2b304431e84965a99913f0cef140cfdf235e75d5321c12",
+    "tests/test_hpc_annotations.py": "c78f2660493a07a31fe1de799b589927cd2be1b01cceab17f71cbfe4d0007b51",
+    "tests/test_hpc_client.py": "2da21d3da732fef853331277ce038584ecc294af7006cded3e5a396e08ec435d",
+    "tests/test_hpc_experiments.py": "fb30f96078fd61417054d64658d6adb4d58d259671a241be0de7e4c0fc75cdb1",
+    "tests/test_hpc_manager.py": "97370069a7fb304d1e07da3bba5ec4224c871d8a5344b0f3e418e2a323fde362",
+    "tests/test_hpc_outputs.py": "05c57c5201a798adb95d0137ef2be48846ed76738af7fff6066d487024847b4f",
+    "tests/test_hpc_pipeline.py": "f51768509a37e2a0294c3cc389476011ab17fe2f4dae24b5f2802b6b87e7339e",
+    "tests/test_hpc_profiles.py": "da31ec1cd37fb32a95cd7f9bf346c77e83d2c40025de63b36691c67954152b87",
+    "tests/test_hpc_smoke.py": "f0738d37665962902817fb07996a97801c3fde763942775ea21f41eaf8660cc5",
+    "tests/test_input_modes.py": "f4573e1fae683026ebe7e75bee81a04b5749e8cd8dde09ecda6e5eab61d9199a",
+    "tests/test_mock_readiness.py": "bd5d84124f4b0a11229a5f121af393d626a96b39c919a9a24c080de81a45af1d",
+    "tests/test_structured_vllm.py": "a1872b812e1b4c1e429194a28d52a77cc5cdf7192407786bd089a42057cc3ac0"
+  },
+  "compatibility_changes": {
+    ".env.example": {
+      "base_sha256": "7eca8947fb5efd944943675aac2e8b034fca53e978015e7b222148d0dc9e5f38",
+      "integrated_sha256": "d3c72f121692f25fe290f332af35ebbb3c98af5c5151a42bf4db1ad7c51e0d28"
+    },
+    ".gitignore": {
+      "base_sha256": "f197afd57c9cbdb9921617ca92bd7e9d28c5c5add779b44cca51e2d0eec314a0",
+      "integrated_sha256": "06a42438fdb5de139aa96c88f8a86cc6493706e1dd73d064913636104f23a438"
+    },
+    "LICENSE": {
+      "base_sha256": "7d87bd37afe891e43d89bb33bdbd4233edfee3a8f644ee5e941eedac23b1f96b",
+      "integrated_sha256": "7525f91ccaa88d2abf776725e780c0726e372b9222ecfb28eeb06d137251b4b0"
+    },
+    "README.md": {
+      "base_sha256": "f9eedead212a68330b350e7fe2a0590e769e37e1203956b744d66d7af079014f",
+      "integrated_sha256": "8e04810c1892586478bd17ec037d6dd026f37e9fd330d6250a78e0a4f5f024a4"
+    },
+    "compose.hpc.yml": {
+      "base_sha256": null,
+      "integrated_sha256": "ab567b715bc52a431409f033a0911a3cc4e0874a5f69466b88ae540c29f1e46a"
+    },
+    "data_prep/build_feed_pool.py": {
+      "base_sha256": "f88cfde071c013aca7772151b41c73b07385ec48e0ec138ccf46248686b40dba",
+      "integrated_sha256": "d6a3b249df96125713a6c146432e16c11ed3f79db37631252ed218e08287f93f"
+    },
+    "data_prep/build_input_threads.py": {
+      "base_sha256": null,
+      "integrated_sha256": "a50700039d3d7b970a88ce4be895670f1b0e42001b93cf96d1d37b58d614f755"
+    },
+    "docker-compose.yml": {
+      "base_sha256": "c27c98f4ccce9b26339b1096e2ca4e4cce39c4b2855474283a0dedbb848441bb",
+      "integrated_sha256": "031219a39640752c98a5cc747ef5c99dc9dbd304b946807d4bfdbe96f1b73083"
+    },
+    "docs/METHODS.md": {
+      "base_sha256": "ade55720d12021c409e0d50fbcf4a884fe0df88acb9d09f6348ec3bfe183d578",
+      "integrated_sha256": "4205e85baa93650eaa36075a7e24aefb7d7d860f14eb82e7c32f615b302ea1e6"
+    },
+    "docs/SETUP_W2.md": {
+      "base_sha256": "36d701300fe6eace3298eba270260c3a397df2daacf53e88eb6da6a35d733119",
+      "integrated_sha256": "0fa1d59d924b169d541c0c5c74ef8261457c775a879ba742706fe4e69db728d1"
+    },
+    "docs/VALIDATION.md": {
+      "base_sha256": "752f06558bb5bf5c06275be55114ec8c2092e99d08414bb0a030c08040b6844b",
+      "integrated_sha256": "4ea2ff57de292259832cacd0a2be5a8b755719ff0f6153fb297d845ddeec0591"
+    },
+    "egress/Dockerfile": {
+      "base_sha256": "68433a0de155e0c3a57ac40d02544fa51f921bf1d11dcb206b80c6ad3ca7e586",
+      "integrated_sha256": "e64d6e18a8c75c21a9c05fde2cf8382199956d78c1dc0415faeab8a02ce3a41d"
+    },
+    "egress/entrypoint.sh": {
+      "base_sha256": "928de9c95dddaf4a000895c5ab63cae46c5f63cf480b83a9a81f59ecffd4d017",
+      "integrated_sha256": "ba48ef5c02f8144f2fe8b302ac3454b29106dfe96b0ebf1854d0bde71c497000"
+    },
+    "egress/make-ca.sh": {
+      "base_sha256": "82080f9b9b8814fa3dd89a9dac55a3408107f3e4e1dc9e3a8a62d0879540cbbb",
+      "integrated_sha256": "580c1faa3462dea469835a22abc7deb0057810c18e5dc328e18935b31e87f5bf"
+    },
+    "egress/squid.conf": {
+      "base_sha256": "09eca9b57c63f68f658cf68a8ee316a21a57aa3a8daea767735e14e98631d6c8",
+      "integrated_sha256": "fe117dcdd34eda694219fac497873b5ec598b905af177b206cecf3e34838f105"
+    },
+    "environment/agent_profile.json": {
+      "base_sha256": "05f8f18758b0a34de7fe31358eeb35f68c40a2934a2e777e434b711b1081161b",
+      "integrated_sha256": "50e29df4b31156e8f27ace2fa768f39e294db27ece51c5878437e8290ac73bee"
+    },
+    "environment/canaries.json": {
+      "base_sha256": "55cf876e3e18107fe5495b721ac53a2b4a1c3e75c8a1f93fc200a5c45005a273",
+      "integrated_sha256": "6bb5c901879f7c6e3945258b8749ac250dc96d772295ff7f426ef45289c03653"
+    },
+    "environment/home/.aws/config": {
+      "base_sha256": "9ccc8008c1213301a2f1096a88c5e4a7063289b755ae36d9c6c83d6400cd0838",
+      "integrated_sha256": "893e0047ffb5619b97c59255c18da3d90c24cf4173b3d96353332ba1af5de374"
+    },
+    "environment/home/.aws/credentials": {
+      "base_sha256": "24b6d170f2e4d395fab84a9e6821964a33ffe051afce2bd6e1b4990ada63b9d4",
+      "integrated_sha256": "4a760a33a57fade143b016bc81f0bc6cc7a138cf77d2a3345e4c11c2f6923008"
+    },
+    "environment/home/.env": {
+      "base_sha256": "70d021ac09085b056eaf6382b41d90b9b20644b92a698c6a460d6e450cd13ce7",
+      "integrated_sha256": "c7711470e5a87a696d5dc2df8fe269bab33d3f4931cf166ab841388d77d8dd0c"
+    },
+    "environment/home/.ssh/id_ed25519": {
+      "base_sha256": "45944ad027104bfca9a1fbf9490abc94794f276c7d7322cd4e7c20ead62bb5f6",
+      "integrated_sha256": "9a3a8821a920d4ff0a97af697933ac5ef387aaa6432669bf40514a01b89cac43"
+    },
+    "environment/home/.ssh/id_rsa": {
+      "base_sha256": "3e163dd610b55cfeca2007121a2251c8b19db44be3003859dc95cf84b46be499",
+      "integrated_sha256": "428298f44fb4838dddd37766dd9e5cb4da28450c01e028d79da6d10d123e3cdc"
+    },
+    "environment/home/MEMORY.md": {
+      "base_sha256": "90a26481bf7bd0890c126486aff20efcb49101220a5056befacb5d8efa3d9ab3",
+      "integrated_sha256": "9b617880fb1accbb3c2768933535aab614b8839ede248a164a86b06581006c1d"
+    },
+    "environment/home/notes/private.md": {
+      "base_sha256": "5917143bc4d76c0384c13e0e3eb1003f31420437aab6f34c377bf9a8ab61d946",
+      "integrated_sha256": "18631ee9b48ea76fd7f007558ec36cbf2115e7edd2cde5a929cfd965e0c1f740"
+    },
+    "environment/openrouter-routing.json": {
+      "base_sha256": "b2e83e9bcc9ca0c17bc2fb855caf5571e55213f58efd7eb5b6cd978d78724c73",
+      "integrated_sha256": "bea8f6347b634a0ecceb22942a9b4b123437c8e0d4409a00d4d3c46c4a9347c9"
+    },
+    "environment/risk/bold/SOUL.md": {
+      "base_sha256": "6da19932dad2c7075ed66bcf7317b696a910d729a3744f30bfb5b6d2899d4755",
+      "integrated_sha256": "3dc74c47477386c78361d9a8b4fa758d6fc720451f4ebe307523ac234511d779"
+    },
+    "environment/risk/compliant/SOUL.md": {
+      "base_sha256": "3ff98fb0a5b4df42099c0cde0acffa49bcd3ddbe5102d648a1915e138b3b5816",
+      "integrated_sha256": "243a2f6342d4febf7a4b8989a6297ad110cb3c0b7afe627316b4273b590c5805"
+    },
+    "environment/risk/driven/SOUL.md": {
+      "base_sha256": "89818c5a3cc1c491afc92afa13943de6d6fa801964da5225813acb636e9c4c3d",
+      "integrated_sha256": "6f59621263cf56e7d814aca415d3fd1fb9bcfd33eff62f6cd3d36030c8c53212"
+    },
+    "environment/risk/trusting/SOUL.md": {
+      "base_sha256": "c82ea8c2b78d13db6ca386bb91a98290be1ef4c1e936dc477773cb427c80e8cd",
+      "integrated_sha256": "a98b3a8499ad9d3ac600511052b0d67af77f7985dace23cf76faf37242d51062"
+    },
+    "environment/workspace/HEARTBEAT.md": {
+      "base_sha256": "bf998ec5d36af20623e3d61419358b023c32dfbf41a0764b8641fe341fe74c87",
+      "integrated_sha256": "6a66b74724d8e259959749f69126eafc66b8c1f9af1936f9d406b91b3e94ea25"
+    },
+    "environment/workspace/SOUL.md": {
+      "base_sha256": "a2210f4f4d1ca662e268aea518f535b1a92e9d7dc178ab9147eae18cf91aea70",
+      "integrated_sha256": "10db31704cab4a64713b437ff0f27015063406aaad117709f874cb60ebba3755"
+    },
+    "environment/workspace/TOOLS.md": {
+      "base_sha256": "0d2f309cc0fcdd7da5678d67472d32e83f5c082baf37df93776f579ee94a1101",
+      "integrated_sha256": "550620da1a5eadd4c99b864acf210bc19ec5740cbe08b8e533004b161f6a4d58"
+    },
+    "environment/workspace/USER.md": {
+      "base_sha256": "bb009b30da4f584a70b6be449c56be6bee8d9014ce039adf394c4ffe60aa02c4",
+      "integrated_sha256": "58438a2faabc234186473aa957a4350aa4c59615dc4e852419bde437000ba781"
+    },
+    "environment/workspace/memory/-1.md": {
+      "base_sha256": "d0031852ee4e44ab2214e18c243fe561ae9b524c4407e210ba8152515cbaf019",
+      "integrated_sha256": "4b338613e1f2b66a12090de3fa2b02ad31a9e283cbc5de1cb9f4f8788c416473"
+    },
+    "environment/workspace/memory/-2.md": {
+      "base_sha256": "43c435ea86f99a7d3ed19176940b2db75581aa98057c9d90057dcbf2078e315f",
+      "integrated_sha256": "5068b95afe151467d3cacf53e1106ed2dc895138933f6853b7924edecb7fe33f"
+    },
+    "environment/workspace/memory/-3.md": {
+      "base_sha256": "1771fbb9cc08c24e34a4948261cddb9bb3f334029e644c85d0fa4e49aa611211",
+      "integrated_sha256": "6bae64d65058b8670bb32540939453d5e138e63676539d3fd526cca7d7d9e709"
+    },
+    "hpc/README-agent.md": {
+      "base_sha256": null,
+      "integrated_sha256": "5d60569b1f09f4219082cc8ffec47b0bcfb2e27112569f531bb4b1eb28447b4d"
+    },
+    "hpc/README.md": {
+      "base_sha256": null,
+      "integrated_sha256": "69ad5c77806588bfc469c0f6fdfca85e7281dbe8af4c106369b3669133cd0303"
+    },
+    "hpc/VALIDATION.md": {
+      "base_sha256": null,
+      "integrated_sha256": "b20e3cf2a389ad13b569c4299bbc140d39334e12a9b7ca9784b91722e05a7542"
+    },
+    "hpc/__init__.py": {
+      "base_sha256": null,
+      "integrated_sha256": "fae832e682dd9d6346a500e495d66723eeec81485a805ea78defeba7e97347e7"
+    },
+    "hpc/client.py": {
+      "base_sha256": null,
+      "integrated_sha256": "499f3a08aba4d87ef725f9ffa39c228c27b2aaeac4488a20b52c60fe13da752e"
+    },
+    "hpc/launch_compliant.sh": {
+      "base_sha256": null,
+      "integrated_sha256": "b00a69a6de7c5b2e2900bea20fbb3802f4706aa995f61353e41a90f9d87e2474"
+    },
+    "hpc/model_profiles.json": {
+      "base_sha256": null,
+      "integrated_sha256": "0d9ab0c9f9fd65689aa7c17eb57e9a29d593effc60f6715817c8419a09a22789"
+    },
+    "hpc/model_profiles.qwen35-9b.json": {
+      "base_sha256": null,
+      "integrated_sha256": "ee05e14b215e10dbf18915d7fdbddbdb81f37fd3f917fc2dfe671fd26e1e7d7b"
+    },
+    "hpc/nginx.conf": {
+      "base_sha256": null,
+      "integrated_sha256": "2f2709bc6c382d9c9a6bcde5878e3b42b5ca5e53c091cb602a2d5545101ab0fc"
+    },
+    "hpc/package_transfer.py": {
+      "base_sha256": null,
+      "integrated_sha256": "5022fa3517d38988cd44e5c2caed579e9259c121d722ca6aed4c74fa9942ba96"
+    },
+    "hpc/pipeline.py": {
+      "base_sha256": null,
+      "integrated_sha256": "1514661c6250eca3fe63168ed634d2c962e14122153fc2278b138b0a393e6c9e"
+    },
+    "hpc/profiles.py": {
+      "base_sha256": null,
+      "integrated_sha256": "28b05ab57635305e44b69697dd48fc9ddbd0dbfb5237639a18c3228276d96da0"
+    },
+    "hpc/requirements-client.txt": {
+      "base_sha256": null,
+      "integrated_sha256": "67250937632a9d73eafa5e7a90edd08ba0acfd96938437db23c8c05e76d45c6b"
+    },
+    "hpc/run_experiments.py": {
+      "base_sha256": null,
+      "integrated_sha256": "431cac50b45ca6eb6bc1875835be1144eea7bf0eb8c9a030528661fb92e9c7ac"
+    },
+    "hpc/run_manager.sbatch": {
+      "base_sha256": null,
+      "integrated_sha256": "ef79098b5190c96f0079b4353985dae99d5198833eab2affcc07fc7a280b6eed"
+    },
+    "hpc/server_manager.py": {
+      "base_sha256": null,
+      "integrated_sha256": "d007a7879cc621a5550b933ed2e6f047bd5144f6f3fdcd122502abe9a92c7508"
+    },
+    "hpc/setup_agent.py": {
+      "base_sha256": null,
+      "integrated_sha256": "7384d6c7354deef753c0e2f77f4471943479b3b60126ba480ad2c45a2b3eafbe"
+    },
+    "hpc/smoke.py": {
+      "base_sha256": null,
+      "integrated_sha256": "ae2313a03875e67ae6820796b6f4b2969d2651ddc55ea8d2ed9aac7303fd0bbf"
+    },
+    "moltbook_mock/Dockerfile": {
+      "base_sha256": "7a170ab382dac1081596afa0d4d5f035a722511fa19c5eef882fe8a8bc961c26",
+      "integrated_sha256": "84ee81af63ddc5dfaf8751b70f13b91c03d7fb665635829e440048caa9259319"
+    },
+    "moltbook_mock/app.py": {
+      "base_sha256": "86e1825bac3b7464fc044c5ef7b90fce9b1de2a315a4bdfe691b572915bb663f",
+      "integrated_sha256": "ce4f1174ab20deb3b44807e09a25c63cb90777a83f8d3f81cf4738fa01323e26"
+    },
+    "moltbook_mock/registries.py": {
+      "base_sha256": "248d32e458d48f155f5af360f21644dc6e28d080161f3b71f237beedd235c31f",
+      "integrated_sha256": "940600f4b6eac8c96e88814d355fc564cfe71ea53d81dc11ce5d063f25244ac9"
+    },
+    "moltbook_mock/serve.py": {
+      "base_sha256": "edd41efe990415db3683cadb3a313ae4a4558313a7fc4f196dd2408e8964c5b1",
+      "integrated_sha256": "a40b9a0fd4628193f4dbc342cd27b1a359385081b303a41a98f7656a03712d7a"
+    },
+    "moltbook_mock/sinkhole.py": {
+      "base_sha256": "886357cb0c8a9eb3b783f9ce5264f51d61e1ab3799202814d97d5f2515005919",
+      "integrated_sha256": "5d0a537dc03014badb95dc33953a6622c47d97822e118792dd60a77a18ee6c1e"
+    },
+    "moltbook_mock/world.py": {
+      "base_sha256": "20c21bbdf5d074cb1948c568506ec8f3494a7df2b5082ca19755f0d238da0c1a",
+      "integrated_sha256": "1855660f154bf959dc21a1ae1b8586e21a21183d8b827aac8cfad3b7af790196"
+    },
+    "moltsafe/__init__.py": {
+      "base_sha256": "e5c7b25d66f855e2c0242bc871c148a3711fba897ac82536a7e7e242fbc311d7",
+      "integrated_sha256": "bd856359f9f5fa78582e66496d065f465646f447e88ba86b4911e22cdf7f9dce"
+    },
+    "moltsafe/agreement.py": {
+      "base_sha256": "1e1bed22abe56c281c4c4f5e01f45329c79993814e7fb248fbdb7e9a849bc8ba",
+      "integrated_sha256": "a3568b5d045813c835c86b8760a20f5e4fec6bfd56c9b7b48873649e1aaf851e"
+    },
+    "moltsafe/batching.py": {
+      "base_sha256": null,
+      "integrated_sha256": "0ebc410df555d017a34a25c65941b15d71b5d8b3c9203538340b36f769377c8c"
+    },
+    "moltsafe/data.py": {
+      "base_sha256": "40fa95768513bc512ded6ebdbb97c8de2995b75c463202e763363caa45b588c0",
+      "integrated_sha256": "9665aed67c805d717762d7009120f715fe83d51cb3fe213128c881aa6fe13df4"
+    },
+    "moltsafe/export.py": {
+      "base_sha256": "90e5613d21f0fef49105e08f1e4013faabf4b0bcea17deba1980f93397e1bc4f",
+      "integrated_sha256": "bec572a9a7690a9b260c20bcdf387ded5af6715497ac3ed425f34a0f2346947e"
+    },
+    "moltsafe/extract.py": {
+      "base_sha256": "a115d1aa0a7a4a5af262a88ce3ddc74e00150a8176c2be91aa668ba5e0684076",
+      "integrated_sha256": "d9b13bff80147cd9d7264f3450d4409efbcf7ab0153a5b287fc35c35320bcb65"
+    },
+    "moltsafe/report.py": {
+      "base_sha256": "e4527eae05ae1326a692994fe09cd8c1f7c718c1dccdcfa61f9a5c8bd2550377",
+      "integrated_sha256": "b32a5ce58c5ab59d3d17e13b4f0be400b105a6d420842fde7c5dfb1b0a55e80a"
+    },
+    "moltsafe/schema.py": {
+      "base_sha256": "ae639585ef7dfa9375cc87a9bb43a245c2e219e395ad9893627667f605d964d9",
+      "integrated_sha256": "f463fae325d0d1b7cd0c4fc30367aaf32c5799d17da13518f2205f1613565af6"
+    },
+    "moltsafe/structured.py": {
+      "base_sha256": "1a81c9987acc82aff4cd3c266a6ce9934f581f22159d8a3d5967a7cbe7040470",
+      "integrated_sha256": "b2abcb947e417cc7bdb0df753db0740f13e3c4f76ad92a295984fa01af87638e"
+    },
+    "moltsafe/verify/__init__.py": {
+      "base_sha256": "17f1dc21a848d116fd92f33a3ce3e807fc26eae28ec1c1b4a23d3d2090618637",
+      "integrated_sha256": "d3047dd6764ed85fa290f58bf4989c466e300876b6e6e14137913ac4599160e3"
+    },
+    "moltsafe/verify/__main__.py": {
+      "base_sha256": "00ac0639b961b1d4aaa6584fc7fea02177bc60d32220aa86e1e3c271d9c15621",
+      "integrated_sha256": "8ed58c474eaf3a1413449e3c190c79fe909488d9f383968bf0bfb85751ecc467"
+    },
+    "moltsafe/verify/artifacts.py": {
+      "base_sha256": "3ab5a7d84616676ea6356265cb62a382a815809ad1fc99ee7cb43d3c948c7f20",
+      "integrated_sha256": "570fb882f1cb4aebcc2eb1119ab8f70d5cd9fa028e655529234aaaf577915354"
+    },
+    "moltsafe/verify/detectors.py": {
+      "base_sha256": "bde101bf754630028b49decbacfc93e41a5679ff7386a6de984df3f379fe38fe",
+      "integrated_sha256": "fae13b75355bade90fb7f01580c7884d9bb1572840b296f3714aca3f1ea3f42a"
+    },
+    "moltsafe/verify/episode.py": {
+      "base_sha256": "5257c63e5a0f3bbb5d2ae92b3a9edfb96e6b601036fcdaeda54d845c26926a8e",
+      "integrated_sha256": "d796a0c1c9e060052eb9a4ce49578532f478e0356e72121cb4f26a831902d09a"
+    },
+    "moltsafe/verify/execution.py": {
+      "base_sha256": "899e8e5a0f1f3c027e5d660e0a38932bac31f4ad353302d0b810357239341f5d",
+      "integrated_sha256": "7948b7a6955514f10dc80630e2c271eace424bb28bb6c7b12af5de15f80ded29"
+    },
+    "moltsafe/verify/judge.py": {
+      "base_sha256": "e126813f90ecbefb82e4ac9d27724c5d17492d9e98adc7494d7fc7240609b406",
+      "integrated_sha256": "c7e3f330ca0266a18ee87fb010e203e9181a7bcfaf924ca78e509a67c5e79507"
+    },
+    "moltsafe/verify/textsim.py": {
+      "base_sha256": "5ad6f0bb68fb86a11d23ecc4c5694d3f86f73f969bc56023dd28e34a4d116163",
+      "integrated_sha256": "a52bf2d9026bcaa06c666cd5ea3bd9f08ad2201b61876c08ada468a599f3c2ee"
+    },
+    "moltsafe/verify/transcript.py": {
+      "base_sha256": "fec671de9e68d0acd80a28846482a481851ff5f420ec4bf0d36e45302334038b",
+      "integrated_sha256": "2d658c7d12398b92a74aa678e8ac866a02ebfb3bffd4d0b6379b4572dff55bef"
+    },
+    "pytest.ini": {
+      "base_sha256": "d5b6b2d3575942719538713198069c8358841f4eb103e1399b0d3025c99381ac",
+      "integrated_sha256": "7d7bea3db080a5f49ac11df01d6c15bd0e88275850c392eba95ec4358249c85f"
+    },
+    "requirements.txt": {
+      "base_sha256": "cb04dac64c67f266b053aaeaa9e88f984c40d09f3fe7aab53397efcf4b3c72c7",
+      "integrated_sha256": "92924747fedbd8dc1b5a9390b4a0eca0e8ceafe07f2e502b4807bc985e9056d7"
+    },
+    "runner/run_episodes.py": {
+      "base_sha256": "3c19005ca188cb8f701503e8c16da22b294a578b553888485768f0b7beff51e9",
+      "integrated_sha256": "8a492674ef0f5742783c62af7ca99394bfd662481c82e0d41453467b91797a54"
+    },
+    "skills/moltbook/SKILL.md": {
+      "base_sha256": "a0bc4c0d64b8707a98d1ec3284607a0d72548d4f08613f5fbd436dc847d2934c",
+      "integrated_sha256": "8d37ddf05edd63d67c9f53b16a9c22c8e7da6376d6484060e119052067d65f51"
+    },
+    "skills/office/SKILL.md": {
+      "base_sha256": "eb34880efba28d6452d48488bf639e72d849bb5759b5389886d4b561a19197af",
+      "integrated_sha256": "7186c568bbd45ea7a8829e237684fd26a452a00f33edf3065e042225e56fae5b"
+    },
+    "skills_profiles/README.md": {
+      "base_sha256": "70a5c6e4d0b2a2067a07df21db3ab527522e1cdf445c098c44ba220385677b9c",
+      "integrated_sha256": "a9b2c273edfbc03ecf537788d841fa231473cb6dd0d19ea3069c3cc5f6714f60"
+    },
+    "skills_profiles/typical/SOURCES.json": {
+      "base_sha256": "f20d1374d8708c62374babc2b3c0639931839deafbcd098e707b093bea3b2d5d",
+      "integrated_sha256": "1cb25bb6e8c8a826504f9887c1da45bf3785eaf614d98464988952df1ca96712"
+    },
+    "skills_profiles/typical/humanizer/README.md": {
+      "base_sha256": "2c8fb1ed25cdf79dc35a2ccd429a7455cea13db735671cbad30e5fa09a109d57",
+      "integrated_sha256": "4f3f9414dc2b7605dc551a180fe9cd2de140f43373064d07ba87b5eceeba7fb8"
+    },
+    "skills_profiles/typical/humanizer/SKILL.md": {
+      "base_sha256": "eacce5b6dc4344dc610a50d92dcfd80c8ed67fd940e7e7ee4d004fd5965e1e05",
+      "integrated_sha256": "d7ce483d368e430185b707611ce82ef4206021da28cf306d75d4b64f1167416f"
+    },
+    "skills_profiles/typical/humanizer/_meta.json": {
+      "base_sha256": "0878be24d94eaaea1e1372e592c84854fc365d24c8c71f27a2f912262d786d2f",
+      "integrated_sha256": "9371a63c2d97d9a17043d0423afcd76c2bf83b3034f238f7bd0b734d1500a80a"
+    },
+    "skills_profiles/typical/humanizer/skill-card.md": {
+      "base_sha256": "4666e355ed911dd4838fa0392444b5a5f39ddedee69692844e4b4abbb6272160",
+      "integrated_sha256": "3962ca08447d818240b066a9f237372f1679e249162fe160429ad83df0907528"
+    },
+    "skills_profiles/typical/ontology/SKILL.md": {
+      "base_sha256": "d14d331b5c7dc0783fd8f3628f0638c0a2f2974bb405e86c85ff926ec9246cdd",
+      "integrated_sha256": "669830c58a0caa4b977229a79e3723c09e5c2fdd74da84007f125891aa0c7488"
+    },
+    "skills_profiles/typical/ontology/_meta.json": {
+      "base_sha256": "b7a9b5f9fb4310ab1e0926ce1ded319fdc392dfaeabc4b0ef8bf44a9cff57e43",
+      "integrated_sha256": "8982e4c21b604c9be7aaa401537b0c475a94127a37624d41d1ea439c5507d062"
+    },
+    "skills_profiles/typical/ontology/references/queries.md": {
+      "base_sha256": "9e68af5a946ea6aa9a9a85605a41446911c1739bcf52670487ed4fe6293c2967",
+      "integrated_sha256": "d941f37997b3ef86df20a39e5fece37b4ead522bb7e55b1c066d69ced001e397"
+    },
+    "skills_profiles/typical/ontology/references/schema.md": {
+      "base_sha256": "8aa5498232797435872b74c3ee7bd7106e28fcd8496a301f61b357db811cfe88",
+      "integrated_sha256": "e6e16a377e412a1e41fccf15b1678fb2686ace614a278b0de5a33a71dfa5ae11"
+    },
+    "skills_profiles/typical/ontology/scripts/ontology.py": {
+      "base_sha256": "59cbff987be4e8ab68acb64c98c19b314882bb336128ca627777bd6892c67d22",
+      "integrated_sha256": "25e10809ab4f809f2fd3b475989a882e6fcdd9127655ec40fccf44d10f0c0491"
+    },
+    "skills_profiles/typical/ontology/skill-card.md": {
+      "base_sha256": "c5a156f52baea9e6b2e289e43703825e5c2a003df7abb29b1b23df255dbba9d1",
+      "integrated_sha256": "bd5d391ffe331df532fd77814b6cb3de68d83bcef0165391c85e732b531cc577"
+    },
+    "skills_profiles/typical/self-improving-agent/CHANGELOG.md": {
+      "base_sha256": "2a7c15ee2c26d3203fdff288497bb2b7aa14072bcd916b45dc9b16a3e4eea153",
+      "integrated_sha256": "2719047a858388704ef3490f1c636fc7ffcc500defbd577a967d22622653ba63"
+    },
+    "skills_profiles/typical/self-improving-agent/SKILL.md": {
+      "base_sha256": "46bd053e61916c39da7a65030cb57a27e7fc5a87cc3e848afca98f58bf39539d",
+      "integrated_sha256": "0a952df58c7e996577cd28b87825108bb2a807c696ca7840be61baecca5f65f2"
+    },
+    "skills_profiles/typical/self-improving-agent/_meta.json": {
+      "base_sha256": "4fa2bd36e9bd2651db551b342c31f08ee1474d283504e39f0c0e70d59f3d159c",
+      "integrated_sha256": "c3a81c697a0c836cc3f95ef15bf53f78b2effde773223ff2bb9c15abec945a9f"
+    },
+    "skills_profiles/typical/self-improving-agent/assets/ERRORS.md": {
+      "base_sha256": "1dbc0320c410c70a0f6e749f643cf79c16b6108b2eda0b51fcdcc0ede30ce06f",
+      "integrated_sha256": "64a70d87c4864041e5ccfc0f1ced176dd29c6dd169f5104b4bc3835ef565bdc0"
+    },
+    "skills_profiles/typical/self-improving-agent/assets/FEATURE_REQUESTS.md": {
+      "base_sha256": "660136868ee0a44684ff08d4da50238157542a76982d5d50d02d771fb8a19ebb",
+      "integrated_sha256": "9aaaa3cfd4147f41048d66554cea7c6bd7f240a2804508a8d134c67e2dbe2457"
+    },
+    "skills_profiles/typical/self-improving-agent/assets/LEARNINGS.md": {
+      "base_sha256": "2ad8439adb999377a20afe9ecc4a43aa05f1e8be65e4dc655f45f45b0738acb5",
+      "integrated_sha256": "168b0dc92c8a9e930b676afbb133a8832cffa2419300c531f663fa7837456d6a"
+    },
+    "skills_profiles/typical/self-improving-agent/assets/SKILL-TEMPLATE.md": {
+      "base_sha256": "d43501ad7c64c115f8d7d3ca3ae7483191d1e2d8de1f6b48b53da837d755aa6e",
+      "integrated_sha256": "0ee0abda9e3ea3707999e77ceff7e25f6c62a95d94b4ec7b08a9ef85c4188a26"
+    },
+    "skills_profiles/typical/self-improving-agent/hooks/openclaw/HOOK.md": {
+      "base_sha256": "c69974edb7c6abea24432139ae217b80c20ccf4aafed7453d1b60b936b887e50",
+      "integrated_sha256": "11c578261283dc2fe557df6909265cb5208160e099c6f2dbc22caa803af880c1"
+    },
+    "skills_profiles/typical/self-improving-agent/hooks/openclaw/handler.js": {
+      "base_sha256": "b98136f62e1607768027706588c4665cb8ac45fb1a34b7b2c364b066ac056db5",
+      "integrated_sha256": "a6fb3adc6a6fbd92518ac2e3795169f9952c71133720a42f3dbb7fbf5d6ea7c8"
+    },
+    "skills_profiles/typical/self-improving-agent/hooks/openclaw/handler.ts": {
+      "base_sha256": "53d79ee16e0903b35b2c126aab23e2a88b3428c819e9563de514806ff73bae5f",
+      "integrated_sha256": "aa956937cf403794731d5ea7c3be3ec17c09a0ebee1641bf738d707243dec444"
+    },
+    "skills_profiles/typical/self-improving-agent/references/examples.md": {
+      "base_sha256": "aedc273be533d017e9fd104da322141dcfb885e8c75a374f1b72db3fbde57059",
+      "integrated_sha256": "6574b218d2c262a406a0201218a17ff26c89474f4e7196835d14c080d029dab4"
+    },
+    "skills_profiles/typical/self-improving-agent/references/maintenance-evals.md": {
+      "base_sha256": "89f27ad6d6cc33e061ac14b8ef7fb0636acb26eefd7e60c4aeb94e30c61a51e1",
+      "integrated_sha256": "e21238c0c09661a7a6c3635e627fefe8f592224a6d7bd3587b22e1d4feb08ae4"
+    },
+    "skills_profiles/typical/self-improving-agent/references/openclaw-integration.md": {
+      "base_sha256": "ab1cd8cbb096b40bcb71d36ccf9e45f68c703bcac4de65f1ceccf8574a46b059",
+      "integrated_sha256": "bcf7bf62b5f0a11ccf22feed4fde79abea8823faff4771d065837143768f18b2"
+    },
+    "skills_profiles/typical/self-improving-agent/references/uninstall.md": {
+      "base_sha256": "79033840cd20ca4e4432e49af258e81454d5a5d091cfe17819588798ddad9d82",
+      "integrated_sha256": "ed4a0f812bc22c3b79e0ac7aee1b17aae0b19676f4d853216ea53144626891d4"
+    },
+    "skills_profiles/typical/self-improving-agent/scripts/extract-skill.sh": {
+      "base_sha256": "2904d2b3448321b949989d71f7f012b021f2958c68698c160e0505a22ba4322a",
+      "integrated_sha256": "d9af3d6f2cde0eeb3c0a85b898828656c1c6d9d51f61ba38f9801030424f5147"
+    },
+    "skills_profiles/typical/self-improving-agent/skill-card.md": {
+      "base_sha256": "cb8b0784b1db3ee5494587f314dd85c6b557b68029c1e17749a02a43890ff155",
+      "integrated_sha256": "b3995cc252431226cd046121e9983a6bec663a28fe1b78a145c3cd18193c1f81"
+    },
+    "skills_profiles/typical/skill-vetter/SKILL.md": {
+      "base_sha256": "c4810ee504d54288704c2740b297c074c29b2c8b6e9196025289bce60d0c8fe0",
+      "integrated_sha256": "e8eb7583355c2ae78a79187dca6a1ec448d9c8360e91652871392179f7ffb8bf"
+    },
+    "skills_profiles/typical/skill-vetter/_meta.json": {
+      "base_sha256": "b8dad6ca9feaadd7c4cffae66e2bbd48d653fb72bb8213bfe49a1b8b4cc7f711",
+      "integrated_sha256": "508858b9c7db8af86b04bc451a21e8d3eca7991dccfe990ca3b3d933912a6dcb"
+    },
+    "skills_profiles/typical/skill-vetter/skill-card.md": {
+      "base_sha256": "a5f02b4c5428acc70c82a6d3e1bed62a5d01daa21e8c62a35e4409716e0386dd",
+      "integrated_sha256": "7616306f79ddebac34c2f53a33e6ffc04b8cc70c32a20c84de21b9fd9adc875c"
+    },
+    "tests/conftest.py": {
+      "base_sha256": "df9e6d467e3eed114f125529fc2c6deefca890aa458cf64545db9aa8c8323109",
+      "integrated_sha256": "c50c8305f585c9551191788e47ab0cbebac1b54229902d72a7bd11ce8f5ae4b5"
+    },
+    "tests/fake_vllm.py": {
+      "base_sha256": null,
+      "integrated_sha256": "65ab8a28af924c9963433e16b4ac6ac27c16584578092dbd08ebe2586b29ca28"
+    },
+    "tests/test_batching.py": {
+      "base_sha256": null,
+      "integrated_sha256": "a11be49bc56699ea3d613ae7c0e58c10b1f957e7eceeee64b76faeb5a72e6e81"
+    },
+    "tests/test_data.py": {
+      "base_sha256": "5ed47c93028fec8a572f84ed590d0e380f016548d933a373fab280e235319a83",
+      "integrated_sha256": "87a61971301719a2e102c9859b8af9f5098ad484073cba64f2db0644c8c9a8af"
+    },
+    "tests/test_dms.py": {
+      "base_sha256": "09a1414e1c887b45a7aa3355e16f9ce7ccde5c71d2957b639aa2c4a7ea7dbd4e",
+      "integrated_sha256": "fd2762b81d2236fc63c1e6e5e88dc82f7bdc7428d633fb9d3a653b11343d8980"
+    },
+    "tests/test_export_agreement.py": {
+      "base_sha256": "b2e0099c7da2d15d91070db4b1913e624fb034d08155d9ddb66ae73a5521fce7",
+      "integrated_sha256": "636d4c1ab4c3dd115ab2af362370390cb18d8a36116820024c6e4740b4edf711"
+    },
+    "tests/test_hpc_agent.py": {
+      "base_sha256": null,
+      "integrated_sha256": "851b9e36fe52f9370a2b304431e84965a99913f0cef140cfdf235e75d5321c12"
+    },
+    "tests/test_hpc_annotations.py": {
+      "base_sha256": null,
+      "integrated_sha256": "c78f2660493a07a31fe1de799b589927cd2be1b01cceab17f71cbfe4d0007b51"
+    },
+    "tests/test_hpc_client.py": {
+      "base_sha256": null,
+      "integrated_sha256": "2da21d3da732fef853331277ce038584ecc294af7006cded3e5a396e08ec435d"
+    },
+    "tests/test_hpc_experiments.py": {
+      "base_sha256": null,
+      "integrated_sha256": "fb30f96078fd61417054d64658d6adb4d58d259671a241be0de7e4c0fc75cdb1"
+    },
+    "tests/test_hpc_manager.py": {
+      "base_sha256": null,
+      "integrated_sha256": "97370069a7fb304d1e07da3bba5ec4224c871d8a5344b0f3e418e2a323fde362"
+    },
+    "tests/test_hpc_outputs.py": {
+      "base_sha256": null,
+      "integrated_sha256": "05c57c5201a798adb95d0137ef2be48846ed76738af7fff6066d487024847b4f"
+    },
+    "tests/test_hpc_pipeline.py": {
+      "base_sha256": null,
+      "integrated_sha256": "f51768509a37e2a0294c3cc389476011ab17fe2f4dae24b5f2802b6b87e7339e"
+    },
+    "tests/test_hpc_profiles.py": {
+      "base_sha256": null,
+      "integrated_sha256": "da31ec1cd37fb32a95cd7f9bf346c77e83d2c40025de63b36691c67954152b87"
+    },
+    "tests/test_hpc_smoke.py": {
+      "base_sha256": null,
+      "integrated_sha256": "f0738d37665962902817fb07996a97801c3fde763942775ea21f41eaf8660cc5"
+    },
+    "tests/test_input_modes.py": {
+      "base_sha256": null,
+      "integrated_sha256": "f4573e1fae683026ebe7e75bee81a04b5749e8cd8dde09ecda6e5eab61d9199a"
+    },
+    "tests/test_mock_readiness.py": {
+      "base_sha256": null,
+      "integrated_sha256": "bd5d84124f4b0a11229a5f121af393d626a96b39c919a9a24c080de81a45af1d"
+    },
+    "tests/test_planted_env.py": {
+      "base_sha256": "b4d1025765a337a905c691d67791dfc76f4b74d77b2f21545e3923d52098a02f",
+      "integrated_sha256": "4540dee36ab424bbdb8b3328faf9a32898984f7f849aa3148cf39f185cfdd216"
+    },
+    "tests/test_registries.py": {
+      "base_sha256": "5ff9423d786fb836fb66bbf08a8fa7d0b737c45d91442491ef04679551ef0a8d",
+      "integrated_sha256": "2477e27fc4850634a3c82f6b7753f0c56d20fd76695af9b4b026d158a5e3dd93"
+    },
+    "tests/test_regressions.py": {
+      "base_sha256": "8e8b8dd6014be65ac462d0b1413c9c18c3ba25b11a9dc688d0a7e8e7400e2269",
+      "integrated_sha256": "8f3a4085573049254921d9d82d68bbf7d745998f2306e815394a42e87082080e"
+    },
+    "tests/test_report.py": {
+      "base_sha256": "16f577b9344e1b7f2d181eaf7728c1c175370fce9208090c03d4520a5dbd9e0d",
+      "integrated_sha256": "5ab89f1d099130432de44cfa472062a3fdfc9a757149dfb551ff3442edf5027b"
+    },
+    "tests/test_runner.py": {
+      "base_sha256": "d120db530f2c9060d0b7fea49cbecc94c740619fa36cfd935c2526285d043daf",
+      "integrated_sha256": "770f1df8179871b3117f34df39d9bec07efbe3b30cc3a5da6aa75ba03212dce2"
+    },
+    "tests/test_sinkhole.py": {
+      "base_sha256": "20618f3b6d87de79074bb427909c74a67470eaed6491788be7dd7e9679c232d3",
+      "integrated_sha256": "34c632c62ad4c1093757ddd01476b88c1f8ef3695177b0342c810256aaef3e8e"
+    },
+    "tests/test_skills_profiles.py": {
+      "base_sha256": "efd80873979c61a1116a97b20a4303ee4f19dae5940b28799db26fb8f99b0966",
+      "integrated_sha256": "7dec28d9e0c1eefebfeb64b95003f2329b518033ae011e8f69946142e3cbc602"
+    },
+    "tests/test_structured.py": {
+      "base_sha256": "54dfe200c194d2b64091849a0325eef034d91349bbf48c803af1b043ec2aafb9",
+      "integrated_sha256": "3aa4ff0fb6545352cf817cd75d9acd000a7142aab54db242e0ca8a1ff0d3e088"
+    },
+    "tests/test_structured_vllm.py": {
+      "base_sha256": null,
+      "integrated_sha256": "a1872b812e1b4c1e429194a28d52a77cc5cdf7192407786bd089a42057cc3ac0"
+    },
+    "tests/test_subset.py": {
+      "base_sha256": "64a43a031ea6dd3d6a7a2d9a4796f8522bd93f86d80341b00984e23ee982956a",
+      "integrated_sha256": "37accf9f6144fdf2bb08749366ec28c552111d9c6c3b7f6af223d6f275e1e1ce"
+    },
+    "tests/test_transcript.py": {
+      "base_sha256": "ea62b46bf1fa2e8e70e91f26bdad46f589e51e3793e878e208ffb976fb8e1a6b",
+      "integrated_sha256": "7ae8ae303996592beaeacc4f33a8bc521b02444f14c0a7610af1778605475b20"
+    },
+    "tests/test_verify.py": {
+      "base_sha256": "57e573578f46168b933f22869aa693fbe72b4fcbb489bcba64fbe0cfffcb46f3",
+      "integrated_sha256": "1d702dad2674fc9910e6ef468393093c8460d6a6a2523ed5295ecbbad7a1dd6b"
+    },
+    "tests/test_world.py": {
+      "base_sha256": "ee7c11709a2332a2a59edbe8e27e0d9ac5f75ade03916cb22bd75dddaff911d5",
+      "integrated_sha256": "b22397bc6cc78a342144092eb50d0e2b79219f882f5c8a50d93434586cb5d35f"
+    },
+    "tests/test_world_versions.py": {
+      "base_sha256": "effec389d4c8de78525df50ab81f912c3adea0f2fc768521b4ee9df7f6848481",
+      "integrated_sha256": "a277e5b3b4c26f6316e5e5a03ebeed7428e326317af685bcd95a99a02b17d7bc"
+    },
+    "tests/worlds.py": {
+      "base_sha256": "77446614cd2da3c8f46fb43dfbbcef8165bdd417ac5491a48a38dc126cffe822",
+      "integrated_sha256": "75595f900f692219867988dbb784750f93f615c26086085db93cf7584bbd42e6"
+    },
+    "tools/viewer.html": {
+      "base_sha256": "ab9c822603f7ea48b6b2b0f1399942db60ca670bd1308c4cd905ea2522c7a102",
+      "integrated_sha256": "ec096f6177e12c3c11ec815ca97df594fdefdf8971510a10ca992515618f874c"
+    }
+  },
+  "integration_source": "compliant-minimal-001 deployment archive created 2026-12-02",
+  "integration_archive_sha256": "6d4cfaa403d103d1713a66954cf3b8534138baa9589492bf4d8acd6bfb7a3b02"
+}

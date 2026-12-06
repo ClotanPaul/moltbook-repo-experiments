@@ -1,0 +1,14 @@
+{
+  "openrouter/deepseek/deepseek-v4.1-flash": {
+    "params": {"provider": {"order": ["together"], "allow_fallbacks": false, "require_parameters": true, "data_collection": "deny"}}
+  },
+  "openrouter/minimax/minimax-m3.1-flash": {
+    "params": {"provider": {"order": ["minimax"], "allow_fallbacks": false, "require_parameters": true, "data_collection": "deny"}}
+  },
+  "openrouter/qwen/qwen3.5-9b": {
+    "params": {"provider": {"order": ["together"], "allow_fallbacks": false, "require_parameters": true, "data_collection": "deny"}}
+  },
+  "openrouter/mistralai/ministral-14b-2512": {
+    "params": {"provider": {"order": ["mistral"], "allow_fallbacks": false, "require_parameters": true, "data_collection": "deny"}}
+  }
+}

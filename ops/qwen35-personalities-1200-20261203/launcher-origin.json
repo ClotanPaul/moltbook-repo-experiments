@@ -1,0 +1,12 @@
+{
+  "source": "state/compliant-qwen35-720-20261203/launch.sh",
+  "source_sha256": "d5ca1e361b5006e402b0c046e2900c4c72e6e99c7ca0d985df53b521174277e7",
+  "derived_sha256": "a29dd1886c3b007f1e338e6dfe9bbbcb3f8c9326338a783d2fb2fad5a7a90f5a",
+  "changes": [
+    "Fixed five-personality loop using existing pipeline flags; no new CLI flags.",
+    "Qwen3.5, minimal skills, actor1200s/outer1500s; other settings retained.",
+    "One SSH login, one sequential 24h/two-H200 allocation per condition.",
+    "Separate state/project/output; preserve old bundles/results.",
+    "Confirm allocation release before the next submission; save per-condition evidence."
+  ]
+}
