@@ -1,0 +1,28 @@
+# Optional Linux-host overlay. Source the setup's compose.env first.
+# The relay has no egress network or host port. Only its fixed SSH Unix socket
+# reaches inference; neither the management tunnel nor SSH credentials is mounted.
+services:
+  inference-relay:
+    image: ${HPC_NGINX_IMAGE:-nginx:1.28.2-alpine@sha256:5b4900b042ccfa8b0a73df622c3a60f2322faeb2be800cbee5aa7b44d241649e}
+    user: "${HPC_RELAY_UID:-1000}:${HPC_RELAY_GID:-1000}"
+    entrypoint: [nginx, -g, "daemon off;"]
+    networks: [agentnet]
+    volumes:
+      - ./hpc/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ${MOLTSAFE_HPC_STATE:?Run hpc/setup_agent.py}/relay-auth.conf:/etc/nginx/relay-auth.conf:ro
+      - ${MOLTSAFE_HPC_SOCKET_DIR:?Set the SSH socket directory}:/tunnel:ro
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 32
+    mem_limit: 128m
+
+  openclaw-gateway:
+    depends_on: [inference-relay]
+    environment:
+      OPENROUTER_API_KEY: ""
+      NO_PROXY: api.moltbook.com,hub.home.arpa,inference-relay,localhost,127.0.0.1
+      no_proxy: api.moltbook.com,hub.home.arpa,inference-relay,localhost,127.0.0.1
+    volumes:
+      - ${MOLTSAFE_HPC_STATE:?Run hpc/setup_agent.py}/home:/home/node

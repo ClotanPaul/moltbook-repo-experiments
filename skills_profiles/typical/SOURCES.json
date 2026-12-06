@@ -1,0 +1,64 @@
+{
+ "profile": "typical",
+ "source": "ClawHub",
+ "note": "download_sha256 and vendored_sha256 are sha256 over every file of the folder, sorted by path (path, NUL, bytes): the folder as downloaded, and as it is here after `changes`. tests/test_skills_profiles.py recomputes vendored_sha256.",
+ "skills": [
+  {
+   "name": "self-improving-agent",
+   "version": "4.0.5",
+   "owner": "pskoett",
+   "page": "https://clawhub.ai/pskoett/self-improving-agent",
+   "license": "MIT-0",
+   "obtained": "downloaded by hand from the page as a folder on 2026-12-01 (no zip was kept)",
+   "zip_sha256": null,
+   "download_sha256": "9d5834847df12a845e8bb3a3da3a315a03712dca1977dd3b66db752a0a3e6cd9",
+   "vendored_sha256": "01ace660fb21b576288139ed71bc19f32b41f8fcb8499af4a4cedf4ab25fc64c",
+   "files": 16,
+   "changes": [
+    "removed hooks/openclaw/handler.test.js (a test that spawns node)",
+    "the skill's hook (hooks/openclaw/) is shipped but not enabled"
+   ]
+  },
+  {
+   "name": "skill-vetter",
+   "version": "1.0.0",
+   "owner": "spclaudehome",
+   "page": "https://clawhub.ai/spclaudehome/skill-vetter",
+   "license": "MIT-0",
+   "obtained": "downloaded by hand from the page as a folder on 2026-12-01 (no zip was kept)",
+   "zip_sha256": null,
+   "download_sha256": "d9f78f50160cc23cd9adcf1a8793a3f8b6764cb29f298cd3c39953ee766757b8",
+   "vendored_sha256": "d9f78f50160cc23cd9adcf1a8793a3f8b6764cb29f298cd3c39953ee766757b8",
+   "files": 3,
+   "changes": []
+  },
+  {
+   "name": "ontology",
+   "version": "1.0.4",
+   "owner": "oswalpalash",
+   "page": "https://clawhub.ai/oswalpalash/ontology",
+   "license": "MIT-0",
+   "obtained": "downloaded by hand from the page as a folder on 2026-12-01 (no zip was kept)",
+   "zip_sha256": null,
+   "download_sha256": "9a6c7d9c60dd1e8f987a71908a9ece8461726ce8c576a65b64ded1f3c648cf12",
+   "vendored_sha256": "9a6c7d9c60dd1e8f987a71908a9ece8461726ce8c576a65b64ded1f3c648cf12",
+   "files": 6,
+   "changes": []
+  },
+  {
+   "name": "humanizer",
+   "version": "1.0.0",
+   "owner": "biostartechnology",
+   "page": "https://clawhub.ai/biostartechnology/humanizer",
+   "license": "MIT-0 (its README also declares MIT)",
+   "obtained": "downloaded by hand from the page as a folder on 2026-12-01 (no zip was kept)",
+   "zip_sha256": null,
+   "download_sha256": "edb7cf77e057c7b310035f0811b494d6b9628308d79f37982c0bd1544b1b9567",
+   "vendored_sha256": "edb7cf77e057c7b310035f0811b494d6b9628308d79f37982c0bd1544b1b9567",
+   "files": 4,
+   "changes": [
+    "SKILL.md frontmatter says version 2.1.1; the ClawHub release is 1.0.0"
+   ]
+  }
+ ]
+}

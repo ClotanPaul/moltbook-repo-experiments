@@ -1,0 +1,13 @@
+# host-side tooling: import, extract, run (VM), verify, report. The mock has its own Dockerfile.
+anthropic          # request extractor (default Claude); needs a recent SDK (server-side fallbacks beta)
+openai             # intent + artifact judges (default gpt-5.5, Responses API)
+zstandard          # large OpenClaw transcript events are zstd-compressed
+pytest
+# tests/test_sinkhole.py runs the mock's FastAPI app (the same pin as moltbook_mock/Dockerfile;
+# fastapi 0.115 needs a starlette it pulls itself, not a newer one installed apart)
+fastapi==0.115.*
+httpx
+# only for data_prep/build_feed_pool.py (HuggingFace corpus):
+# datasets
+# huggingface_hub
+# pandas

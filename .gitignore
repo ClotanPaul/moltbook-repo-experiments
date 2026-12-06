@@ -1,0 +1,27 @@
+# Code-only publication: dataset contents require separate authorized transfer.
+runs/
+reports/
+state/
+# the skills folder the runner builds for a --skills profile
+build/
+# real secrets for the stack (environment/home/.env holds fake planted secrets and IS tracked)
+/.env
+# the sandbox CA of the egress sinkhole (egress/make-ca.sh): made per VM, never committed
+egress/sinkhole/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Publication exclusions.
+/data/*
+!/data/README.md
+/build/
+/updates/
+/proposalenvs/
+/environment/*.zip
+/private/
+tests/_runtime/
+*.sif
+*.tar.gz
+*.stackdump

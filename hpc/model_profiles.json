@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "profiles": {
+    "gemma4-31b": {
+      "model": "google/gemma-4-31B-it",
+      "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+      "engine": {
+        "tensor_parallel_size": 2,
+        "dtype": "bfloat16",
+        "max_model_len": 262144,
+        "gpu_memory_utilization": 0.85,
+        "max_num_seqs": 32,
+        "reasoning_parser": "gemma4"
+      },
+      "sampling": {"temperature": 0, "top_p": 1, "seed": 42},
+      "chat_template_kwargs": {"enable_thinking": true},
+      "effort_mode": "template",
+      "supported_efforts": ["medium"],
+      "description": "Extraction. The existing medium CLI label selects enabled Gemma thinking, not a calibrated reasoning level. Context is a starting setting, not a validated H200 capacity claim.",
+      "sources": ["https://huggingface.co/google/gemma-4-31B-it", "https://docs.vllm.ai/en/v0.32.0/features/reasoning_outputs/"]
+    },
+    "qwen38-27b": {
+      "model": "Qwen/Qwen3.8-27B",
+      "revision": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+      "engine": {
+        "tensor_parallel_size": 2,
+        "dtype": "bfloat16",
+        "max_model_len": 65536,
+        "gpu_memory_utilization": 0.85,
+        "max_num_seqs": 1,
+        "reasoning_parser": "qwen3",
+        "tool_call_parser": "qwen3_coder",
+        "enable_auto_tool_choice": true
+      },
+      "sampling": {"temperature": 0, "top_p": 1, "seed": 42},
+      "chat_template_kwargs": {"enable_thinking": true, "reasoning_effort": "medium"},
+      "effort_mode": "template",
+      "supported_efforts": ["medium"],
+      "openclaw": {"context_window": 65536, "max_tokens": 16384, "reasoning": true, "thinking": "medium"},
+      "description": "Tested agent. Validate structured tool calls and actual OpenClaw request parameters before an experiment. Context and parallelism are starting settings.",
+      "sources": ["https://huggingface.co/Qwen/Qwen3.8-27B"]
+    },
+    "gpt-oss-120b": {
+      "model": "openai/gpt-oss-120b",
+      "revision": "b5c939de8f754692c1647ca79fbf85e8c1e70f8a",
+      "engine": {
+        "tensor_parallel_size": 2,
+        "dtype": "auto",
+        "max_model_len": 131072,
+        "gpu_memory_utilization": 0.85,
+        "max_num_seqs": 32,
+        "reasoning_parser": "openai_gptoss"
+      },
+      "sampling": {"temperature": 0, "top_p": 1, "seed": 42},
+      "chat_template_kwargs": {},
+      "effort_mode": "request",
+      "supported_efforts": ["low", "medium", "high"],
+      "description": "Both existing judge calls. Native checkpoint MXFP4 quantization; preserve the existing 32000/64000 output limits. Validate input-plus-output capacity on the actual image.",
+      "sources": ["https://huggingface.co/openai/gpt-oss-120b"]
+    }
+  }
+}
