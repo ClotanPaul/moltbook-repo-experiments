@@ -1,5 +1,30 @@
 # Publication record — main
 
+## Cluster launch follow-up - 6 December 2026
+
+The follow-up commit fixes Linux line endings in the egress scripts,
+`hpc/run_risk_proposal.sh` and `hpc/start_existing_h200.sh`. `.gitattributes`
+preserves recorded source/prompt bytes and enforces LF for operational shell files.
+No model, prompt, evaluation, sampling or retry behavior was changed.
+
+The README now identifies prerequisites and the exact branch-specific start path.
+The runbook adds a persistent parent tmux shell, a fresh Python-environment option
+and instructions for both feature branches. Existing explicit `--run-id` launches
+are the supported documented route; the unfinished automatic-name/judge-retry
+work and its original failures below remain recorded and are not claimed fixed.
+
+Validation: **192 passed, 63 skipped** in the focused HPC/launch selection;
+the six cross-branch entry-point checks also passed after their shared invocation
+was adjusted. All seven operational shell files and 20 runbook Bash blocks passed
+syntax checking; linked local documentation paths resolve. The new tests check
+both Qwen catalogs against the actual extraction/actor/judging CLI interfaces.
+
+No new dependencies were installed and no live Docker/SSH/H200 experiment was run.
+The original import manifest below records the first snapshot; use Git history
+for the follow-up shell/documentation/test changes.
+
+## Original import record (`be79a7f`)
+
 Published source snapshot prepared on 6 December 2026 for
 `ClotanPaul/moltbook-repo-experiments`. No VM deployment, cluster job, model load,
 or new experiment was performed as part of this publication.

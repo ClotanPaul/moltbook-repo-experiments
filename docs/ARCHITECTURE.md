@@ -140,6 +140,10 @@ opt-in with `--report`. Bold through compliant are cumulative additions to SOUL,
 while shared owner rules remain. Minimal contains Moltbook and office; typical
 adds the four vendored skills documented in `skills_profiles/README.md` on that branch.
 
+The local typical-skills branch now carries the compatible HPC wiring too; its
+first snapshot is preserved in Git history and `publication/hpc-compatibility.json`
+records the follow-up imports on that branch.
+
 Do not pass one branch's personality/report flags to the other. The branch's
 publication record identifies exactly which HPC compatibility files were added.
 Successful historical runs used deployed snapshots; neither a branch name nor

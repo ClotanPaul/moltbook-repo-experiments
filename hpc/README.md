@@ -1,5 +1,10 @@
 # Optional HPC inference
 
+For the complete VM/FEP startup sequence for this branch, use the
+[cluster operator runbook](../docs/CLUSTER_RUNBOOK.md). It covers private inputs,
+clean actor setup, code transfer, authentication, 24-hour submission, tunnels,
+launch, monitoring and recovery. The root [README](../README.md) lists prerequisites.
+
 For existing failed experiments, see [Stage 2/3 retries](../docs/RETRY_FAILED.md):
 `--retry failed` preserves originals, uses a 1,200-second actor timeout, and writes
 numbered attempts under `stage2_retried/` and `stage3_retried/`.
