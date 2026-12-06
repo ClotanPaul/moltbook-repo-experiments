@@ -1,0 +1,7 @@
+# Preserve recorded source, prompt and vendored-skill bytes across platforms.
+* -text
+# Linux shell entry points must retain LF even on Windows.
+/egress/*.sh text eol=lf
+/hpc/*.sh text eol=lf
+/hpc/*.sbatch text eol=lf
+/ops/**/*.sh text eol=lf

@@ -1,5 +1,21 @@
 # Publication record - remote-based typical skills
 
+## Cluster launch follow-up - 6 December 2026
+
+This branch's compatible runtime code was already in place. The follow-up adds
+an explicit branch-specific README startup guide, `.gitattributes` to preserve
+source/prompt/vendored-skill bytes and LF shell entry points, and launch-contract
+tests for both Qwen catalogs. The runbook covers the private prerequisites,
+activation, code transfer, 24-hour submission, tunnels, execution and recovery.
+No model, prompt, evaluation, sampling or retry behavior was changed.
+
+All **six new launch-contract tests passed**, in addition to the earlier
+**246 passed, 9 skipped** checks recorded below. All five operational Bash files
+and 20 runbook Bash blocks passed syntax checking; local documentation links
+resolve. No live Docker/SSH/H200 experiment was run and no dependency was installed.
+
+## Original import record (`45b1164`)
+
 This branch is the saved remote personality/skills version **with its previously
 prepared HPC deployment integration**. It is not a byte-identical copy of the
 remote branch, which had no `hpc/` folder. The separate local feature branch is

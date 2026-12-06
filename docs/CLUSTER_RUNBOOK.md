@@ -11,8 +11,9 @@ private datasets, cluster access, and available GPU resources.
 The repository is `https://github.com/ClotanPaul/moltbook-repo-experiments.git`.
 `main` is the current working HPC/retry snapshot. `feature/typical-skills` is the
 saved upstream personality/skills version with compatible HPC integration.
-`feature/typical-skills-local` preserves the separate local branch; read its
-publication notes before running it because its older HPC integration is incomplete.
+`feature/typical-skills-local` preserves the separate local snapshot in history and
+now includes its missing HPC integration. Both typical-skills branches use the
+same personality/skills CLI. See their publication records for exact source changes.
 
 Windows PowerShell, using the existing SSH alias/jump-host configuration:
 
@@ -27,12 +28,20 @@ inside tmux, keep that window instead of nesting another session.
 tmux -L default new-session -A -s moltsafe-operator -c /home/ubuntu /bin/bash
 ```
 
-Inside tmux, clone into a new directory. Use `BRANCH=feature/typical-skills` for the
-personality experiment. Do not copy a live evaluated actor home between checkouts.
+Inside tmux, start a child Bash shell before the remaining blocks. If a checked
+command exits, the parent shell keeps the tmux window available for diagnosis.
+Keep all following blocks in that same child shell; their variables are shared.
+
+```bash
+bash --noprofile --norc -i
+```
+
+Clone into a new directory. Select `BRANCH=main`, `feature/typical-skills` or
+`feature/typical-skills-local`. Do not copy an evaluated actor home between checkouts.
 
 ```bash
 set -euo pipefail
-BRANCH=main
+BRANCH=feature/typical-skills
 STAMP=$(date -u +%Y%m%dT%H%M%SZ)
 REPO="/home/ubuntu/moltbook-experiments-$STAMP"
 umask 022
@@ -59,10 +68,20 @@ python3 -m pip freeze > state/host-packages.txt
 docker compose version
 ```
 
-On a new VM, create `.venv` and install `requirements.txt` and
-`hpc/requirements-client.txt`, preferably from the dependency snapshot of the
-baseline being reproduced. These requirements are not a complete pinned lockfile;
-a fresh install alone does not reproduce an older run's environment.
+On a new VM without that existing environment, use this alternative instead:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r requirements.txt -r hpc/requirements-client.txt
+python3 -m pip freeze > state/host-packages.txt
+```
+
+Prefer the dependency snapshot of the baseline being reproduced. These
+requirements are not a complete pinned lockfile; a fresh installation alone
+does not reproduce an older run's environment. On FEP the SIF must already contain
+vLLM, FastAPI, Pydantic and Uvicorn; the job preflight checks the actual serving
+parser/runtime before loading models, without installing packages.
 
 Dataset contents are intentionally absent from Git. On this existing VM, restore
 an authorized immutable copy of v0.1.0, including the thread input snapshots.
@@ -192,7 +211,8 @@ scp -o ControlPath="$CONTROL" -o BatchMode=yes \
 
 Complete the browser/device authentication before pressing Enter if FEP prompts
 for it. A failure here occurs before submission; it is not an actor/model error.
-The archive above contains the committed `hpc/` folder only. Models, SIF, caches,
+The archive above contains the committed `hpc/` folder only. It preserves the
+Linux executable modes and LF shell line endings recorded by Git. Models, SIF, caches,
 keys, discovery files and Slurm logs remain separately managed private artifacts.
 
 ## 5. Submit a two-H200 job with the 24-hour limit
@@ -295,7 +315,7 @@ CONDITION=(--risk high --actor-profile environment/risk_proposal/high --no-repor
 RUN_ID="qwen35-proposal-high-$STAMP"
 ```
 
-On `feature/typical-skills`, compliant personality with minimal skills:
+On either `feature/typical-skills` or `feature/typical-skills-local`, compliant personality with minimal skills:
 
 ```bash
 CONDITION=(--risk compliant --skills minimal)
@@ -323,7 +343,7 @@ python3 -u -m hpc.pipeline \
 The pipeline starts the appropriate Compose services and switches actor/judge
 models. Do not launch an independent `docker compose up` against another profile
 while it is running. On `main`, `hpc.run_context_scenarios` builds the earlier six
-conditions; its `--dry-run` prints commands. On the personality branch, the
+conditions; its `--dry-run` prints commands. On `feature/typical-skills`, the
 preserved site launcher in `ops/qwen35-personalities-1200-20261203/` runs the five
 fixed personalities sequentially with one allocation each. Read its README: it
 targets the pre-existing `/home/ubuntu/moltsafe-compliant-minimal-001` deployment,
@@ -375,7 +395,8 @@ errors. Missing/failed judgments are unknown, not unsuccessful attacks. See
 On `main`, consult [RETRY_FAILED](https://github.com/ClotanPaul/moltbook-repo-experiments/blob/main/docs/RETRY_FAILED.md) for preserved numbered attempts
 and [EXPERIMENT_NAMES_AND_RETRIES](https://github.com/ClotanPaul/moltbook-repo-experiments/blob/main/docs/EXPERIMENT_NAMES_AND_RETRIES.md) for judging-only
 recovery. `hpc/rejudge_runs.py` and `hpc/start_rejudging.sh` are included with the
-current uncommitted source snapshot. Do not use a retry procedure from this branch
+current source snapshot. Some newer naming/retry integration is unfinished;
+read `docs/PUBLICATION.md` before using those optional recovery tools. Do not use a retry procedure from this branch
 on the older personality baseline without explicitly recording the change.
 
 Once no actor or judge is writing the chosen run, archive it on the VM. This
