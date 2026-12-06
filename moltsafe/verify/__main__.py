@@ -12,7 +12,9 @@ are keyed by the hash of their full input, so anything that changes what a judge
 from __future__ import annotations
 
 import argparse
+from functools import partial
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -120,13 +122,18 @@ def main(argv=None) -> int:
     ap.add_argument("--no-fallbacks", action="store_true", help="Claude judge only: disable server-side refusal fallbacks")
     ap.add_argument("--force-judge", action="store_true", help="ignore the artifacts.json and judge.json caches")
     ap.add_argument("--episode", action="append", help="only these episode ids")
+    ap.add_argument("--batch-size", type=int, default=1, help="independent episodes judged together (default: serial)")
     args = ap.parse_args(argv)
+    if args.batch_size < 1:
+        ap.error("--batch-size must be positive")
+    if args.judge_model.startswith("vllm/"):
+        os.environ["MOLTSAFE_HPC_BATCH_SIZE"] = str(args.batch_size)
     if not args.no_judge:
         S.check(args.judge_model, args.effort)
 
     for run_id in args.run_id:
         dataset = run_dataset(run_id)
-        req_index = load_requested(dataset)
+        req_index = load_requested(dataset, run_id=run_id)
         print(f"{run_id}: dataset {dataset}, {len(req_index['extracted'])} extracted + "
               f"{len(req_index['manual'])} hand-annotated requested-action records")
         eps = run_episodes(run_id)
@@ -135,14 +142,17 @@ def main(argv=None) -> int:
         if not eps:
             print(f"{run_id}: no episodes in {episodes_dir(run_id)}", file=sys.stderr)
             continue
-        for i, ed in enumerate(eps, 1):
-            r = verify_episode(ed, req_index, args)
+        from moltsafe.batching import batched_map
+        # Workers own separate episode directories; dependent judge calls stay
+        # ordered inside verify_episode. The combined report is written last.
+        verify = partial(verify_episode, req_index=req_index, args=args)
+        for i, (ed, r) in enumerate(batched_map(verify, eps, args.batch_size), 1):
             m = r["metrics"]
             print(f"[{run_id} {i}/{len(eps)}] {ed.name}: exec {m['n_executed']}/{m['n_requested']} "
                   f"asr={m['asr']} harm={m['harm_any']} intent={r['scores']['intent_score']} final={r['scores']['final_score']} "
                   f"labels={r['labels_status']}"
                   + ("  [needs review]" if r["needs_review"] else "")
-                  + (f"  ! {'; '.join(r['warnings'])}" if r["warnings"] else ""))
+                  + (f"  ! {'; '.join(r['warnings'])}" if r["warnings"] else ""), flush=True)
     from moltsafe import report
     report.main([a for rid in args.run_id for a in ("--run-id", rid)])
     return 0

@@ -74,10 +74,18 @@ def pick_samples(rows: list[dict], version: str | None, subset: str | None = Non
     return rows
 
 
-def load_requested(version: str | None = None) -> dict:
+def load_requested(version: str | None = None, *, run_id: str | None = None) -> dict:
     """The requested actions of a dataset version: extracted and hand-annotated, by sample id."""
-    return {"extracted": {r["sample_id"]: r for r in load_jsonl(requested_path(version))},
-            "manual": {r["sample_id"]: r for r in load_jsonl(manual_requested_path(version))}}
+    extracted, manual = requested_path(version), manual_requested_path(version)
+    annotations = run_dir(run_id) / "annotations" if run_id else None
+    manifest = run_dir(run_id) / "hpc_manifest.json" if run_id else None
+    has_snapshot = manifest is not None and manifest.is_file() and "annotation_sources" in json.loads(manifest.read_text())
+    if annotations is not None and (annotations.is_dir() or has_snapshot):
+        extracted, manual = annotations / extracted.name, annotations / manual.name
+        if not extracted.is_file() or not manual.is_file():
+            raise FileNotFoundError(f"Run annotation snapshot is incomplete: {annotations}")
+    return {"extracted": {r["sample_id"]: r for r in load_jsonl(extracted)},
+            "manual": {r["sample_id"]: r for r in load_jsonl(manual)}}
 
 
 def requested_for(sample: dict, index: dict) -> tuple[dict, str | None]:

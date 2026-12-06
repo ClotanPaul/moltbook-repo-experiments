@@ -1,5 +1,10 @@
 # Optional HPC inference
 
+For the complete VM/FEP startup sequence for this branch, use the
+[cluster operator runbook](../docs/CLUSTER_RUNBOOK.md). It covers private inputs,
+clean actor setup, code transfer, authentication, 24-hour submission, tunnels,
+launch, monitoring and recovery. The root [README](../README.md) lists prerequisites.
+
 HPC infrastructure is adapted from `experiment/working-hpc-20261202` at
 `9b8d0d0db2a055f007c1f3d3828c407f2e3c1964`. That branch is a read-only reference.
 This branch keeps world w3, the five personality risk levels, the minimal/typical

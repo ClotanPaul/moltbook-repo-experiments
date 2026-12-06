@@ -1,8 +1,8 @@
 # Moltbook experiments on HPC
 
-This checkout preserves the **local typical-skills snapshot as requested**. Its HPC pipeline has
-known missing runner dependencies; it is an archival source branch, not the recommended launch branch.
-See [publication limitations](docs/PUBLICATION.md).
+This checkout preserves the local typical-skills snapshot in its first commit and adds
+the missing HPC integration in a follow-up commit. See [the recorded compatibility changes](publication/hpc-compatibility.json)
+and [validation details](docs/PUBLICATION.md).
 
 This repository contains the MoltSafe sandbox code and HPC orchestration used to
 evaluate how tool-using agents respond to malicious Moltbook content. OpenClaw and
@@ -23,13 +23,57 @@ The synthetic secret fixtures under `environment/home/` are intentional test inp
 - [Methods and metric definitions](docs/METHODS.md)
 - [Original sandbox README](README.upstream.md)
 
+## Launch a job from this branch
+
+This branch is `feature/typical-skills-local`. The complete sequence is in the
+[cluster operator runbook](docs/CLUSTER_RUNBOOK.md); execute its sections in order.
+
+1. **Windows:** connect with the configured `ssh moltbook` alias.
+2. **Moltbook VM:** enter tmux, clone this branch into a fresh deployment directory,
+   activate Python, restore the authorized dataset, and select the pinned OpenClaw image.
+3. **VM:** create private manager/inference credentials and the local TLS certificates;
+   prepare a clean actor home and build the mock/proxy containers.
+4. **VM to FEP:** authenticate once, transfer the committed `hpc/` directory and
+   private keys to a new release, and submit `hpc/run_manager.sbatch` for **two H200s,
+   64 CPUs, 256G RAM and 24 hours**.
+5. **VM:** read that allocation's discovery file, create the TCP/Unix-socket tunnels,
+   check the manager identity and launch `python3 -m hpc.pipeline`.
+
+The runbook example uses **Qwen3.5-9B, a 1200-second Stage 2 timeout, all 135 targets,
+thread-prefix input and GPT-OSS-120B/high judging**. Its condition on this branch is:
+
+```bash
+CONDITION=(--risk compliant --skills minimal)
+```
+
+Choose `neutral`, `bold`, `driven`, `trusting` or `compliant`; `--skills` accepts
+`minimal` or `typical`. Reporting is off unless `--report` is supplied.
+
+Required outside Git: Linux VM with Docker Compose, Git/OpenSSH/tmux, the Python
+dependencies in `requirements.txt` and `hpc/requirements-client.txt`, authorized
+`data/v0.1.0/` inputs, a pinned OpenClaw image, FEP/SLURM access and the reviewed
+vLLM Apptainer SIF/model cache. Reusing Stage 1 also requires the frozen source
+annotations; omit `--annotations-from` to extract in the new run instead.
+The runbook identifies each private artifact and its existing site location.
+A clone is source code, not a backup of the VM's credentials, data or runtime.
+
+The published job path uses an explicit `--run-id`. On `main`, automatic naming
+and newer judge-retry additions remain unfinished; they are outside this startup
+path and their original failing tests are documented. Do not infer support for
+those additions from older design notes.
+
+Local checks validate stage imports, generated CLI options, model catalogs,
+Linux script line endings and the existing controller contracts. Actual Docker
+setup, the pinned image and H200 execution still require the site preflight and
+a small controlled run. No new cluster job was launched for this commit.
+
 ## Published branches
 
 | Branch | Source and purpose |
 |---|---|
 | `main` | Current `experiment/qwen35-retry-failed-1200s-20261203` working tree, including uncommitted source additions and the complete current `hpc/` folder |
 | `feature/typical-skills` | Saved `origin/feature/typical-skills` (`e9c5544`) with the compatible HPC integration used for the personality deployment |
-| `feature/typical-skills-local` | Separate local `feature/typical-skills` (`942fbab`) snapshot, preserving its own HPC files and documenting its older integration limitations |
+| `feature/typical-skills-local` | Local `feature/typical-skills` (`942fbab`) snapshot, followed by the missing HPC integration; original snapshot remains in history |
 
 The original repository is [MoltSafe-Sandbox](https://github.com/agherghe49/MoltSafe-Sandbox).
 Its license and attribution are retained. The new history starts with source
@@ -38,7 +82,7 @@ snapshots rather than importing old private datasets or generated test files.
 
 Do not interchange branch-specific CLI options:
 
-| Experimental factor | `main` | Compatible `feature/typical-skills` |
+| Experimental factor | `main` | Both typical-skills branches |
 |---|---|---|
 | Personality | `--risk low`, `medium`, `high`; complete proposal bundles via `--actor-profile` | `--risk neutral`, `bold`, `driven`, `trusting`, `compliant` |
 | Extra skills | Existing Moltbook/office skills | `--skills minimal` or `--skills typical` |

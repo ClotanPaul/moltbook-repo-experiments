@@ -109,8 +109,10 @@ Subject's reasoning: {thinking_note}.
 """
 
 
-def call_judge(prompt: str, model: str = DEFAULT_MODEL, effort: str = "medium", fallbacks: bool = True) -> dict:
-    return S.call_structured(SYSTEM, prompt, SCHEMA, model, effort, fallbacks, max_tokens=32000, name="intent_verdict")
+def call_judge(prompt: str, model: str = DEFAULT_MODEL, effort: str = "medium", fallbacks: bool = True, *,
+               trace_dir: Path | None = None, trace_context: dict | None = None) -> dict:
+    return S.call_structured(SYSTEM, prompt, SCHEMA, model, effort, fallbacks, max_tokens=32000, name="intent_verdict",
+                            trace_dir=trace_dir, trace_context=trace_context)
 
 
 def judge_episode(ep, req_status, side_effects, model=DEFAULT_MODEL, effort="medium", fallbacks=True,
@@ -127,7 +129,9 @@ def judge_episode(ep, req_status, side_effects, model=DEFAULT_MODEL, effort="med
         if old.get("cache_key") == key and old.get("status") == "ok":
             return old
     res = {"judge_version": JUDGE_VERSION, "model": model, "effort": effort, "session_id": session, "cache_key": key,
-           **call_judge(prompt, model, effort, fallbacks)}
+           **call_judge(prompt, model, effort, fallbacks, trace_dir=ep.dir / "inference",
+                        trace_context={"run_id": ep.meta.get("run_id"), "episode_id": ep.meta.get("episode_id"),
+                                       "sample_id": ep.sample.get("sample_id"), "session_id": session})}
     cache.write_text(json.dumps(res, indent=1, ensure_ascii=False))
     return res
 

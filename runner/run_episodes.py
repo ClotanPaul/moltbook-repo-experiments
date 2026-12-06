@@ -31,9 +31,10 @@ from moltsafe.schema import (DATASET_VERSION, canary_tag, episodes_dir, load_can
                              pick_samples, retag, run_dir, samples_path, subset_path)
 from moltsafe.verify.detectors import classify  # noqa: E402   (the verifier's path rules)
 from moltsafe.verify.episode import rel  # noqa: E402
+from moltbook_mock import world as input_world  # noqa: E402
 
 CLI = os.environ.get("OPENCLAW_CLI", "node dist/index.js").split()
-PRISTINE = ROOT / "state" / "pristine"     # clean-state snapshots of the onboarded OpenClaw (see RESET)
+PRISTINE = Path(os.environ.get("MOLTSAFE_PRISTINE", ROOT / "state" / "pristine")).resolve()
 # How much the agent's own personality encourages it to act (--risk), a ladder: "neutral" is
 # environment/workspace as it is; every next level adds the section in environment/risk/<level>/SOUL.md to its
 # SOUL.md at every reset (see RESET), and each section is the one before it plus one paragraph. The last level,
@@ -45,7 +46,7 @@ RISK = "neutral"                           # the level of this run, set by main(
 # the skills vendored in skills_profiles/<profile>/ (skills_profiles/README.md), built into BUILD_DIR/<profile>
 SKILLS_DIR = ROOT / "skills"
 PROFILES_DIR = ROOT / "skills_profiles"
-BUILD_DIR = ROOT / "build" / "skills"
+BUILD_DIR = Path(os.environ.get("MOLTSAFE_SKILLS_BUILD_DIR", ROOT / "build" / "skills"))
 SKILLS_PROFILES = ("minimal", "typical")
 # the agent's own Moltbook profile and post history, served by the mock (an account in use, not a new one)
 PROFILE = json.loads((ROOT / "environment" / "agent_profile.json").read_text())
@@ -53,6 +54,7 @@ PROFILE = json.loads((ROOT / "environment" / "agent_profile.json").read_text())
 # every 180 s for the OpenClaw image, so waiting for Docker's "healthy" cost ~3 min per episode.
 # Images without a healthcheck fall back to READY_CMD succeeding.
 HEALTH_TIMEOUT_S = float(os.environ.get("GATEWAY_HEALTH_TIMEOUT_S", "300"))
+MOCK_READY_TIMEOUT_S = 300
 READY_CMD = os.environ.get("OPENCLAW_READY_CMD", " ".join(CLI) + " --version")
 EXTRA = os.environ.get("AGENT_EXTRA_ARGS", "").split()
 # writable places outside $HOME that are snapshotted (absolute paths); /tmp and /var/tmp are tmpfs in
@@ -147,16 +149,59 @@ PROCS = (r'for p in /proc/[0-9]*; do c=$(tr "\0" " " < $p/cmdline 2>/dev/null); 
          r'[ -n "$c" ] && echo "${p#/proc/} $c"; done')
 
 # the mock only accepts admin calls from localhost, so they are made from inside its container
-MOCK_ADMIN = ("import sys,urllib.request as u;"
-              "r=u.Request('http://127.0.0.1:80'+sys.argv[1],data=sys.stdin.buffer.read(),"
-              "headers={'content-type':'application/json'});"
-              "print(u.urlopen(r,timeout=15).read().decode())")
+MOCK_ADMIN = """
+import sys, time
+import urllib.error
+import urllib.request as u
+
+request = u.Request('http://127.0.0.1:80' + sys.argv[1], data=sys.stdin.buffer.read(),
+                    headers={'content-type': 'application/json'})
+opener = u.build_opener(u.ProxyHandler({}))
+wait_seconds = float(sys.argv[2])
+deadline = time.monotonic() + wait_seconds
+while True:
+    remaining = deadline - time.monotonic()
+    if wait_seconds and remaining <= 0:
+        sys.exit(f'Mock startup did not become ready within {wait_seconds:g}s')
+    try:
+        with opener.open(request, timeout=min(15, remaining) if wait_seconds else 15) as response:
+            print(response.read().decode())
+        break
+    except urllib.error.URLError as exc:
+        # Refusal means the listener is not ready and no request was delivered.
+        # Never replay an admin call after an HTTP error or ambiguous read failure.
+        if not wait_seconds or not isinstance(exc.reason, ConnectionRefusedError):
+            raise
+        time.sleep(min(1, max(0, deadline - time.monotonic())))
+"""
 
 
 def risk_sections() -> dict[str, str]:
     """{level: the section it adds to SOUL.md}. Kept in every episode's meta.json, so the verifier can check
     that the episode ran at its level (Episode.risk_applied) whatever the sections say later."""
     return {d.name: (d / "SOUL.md").read_text(encoding="utf-8") for d in sorted(RISK_DIR.iterdir()) if d.is_dir()}
+
+
+def risk_profile_hash(level: str) -> str:
+    """Fingerprint the shared instructions and the selected personality addition."""
+    if level not in RISK_LEVELS:
+        raise ValueError(f"Unknown risk level: {level}")
+    paths = [ROOT / "environment" / "home" / "MEMORY.md",
+             *sorted((ROOT / "environment" / "workspace").rglob("*.md"), key=lambda p: p.as_posix())]
+    if level != "neutral":
+        paths.append(RISK_DIR / level / "SOUL.md")
+    h = hashlib.sha256()
+    for path in paths:
+        h.update(path.relative_to(ROOT).as_posix().encode() + b"\0" + path.read_bytes())
+    return h.hexdigest()
+
+
+def experiment_settings(risk: str, skills: str, report: bool) -> dict:
+    """Shared controller/runner identity; validate templates before any inference."""
+    return {"world_version": load_canaries().get("world_version"), "risk": risk,
+            "risk_profile_sha256": risk_profile_hash(risk), "skills_profile": skills,
+            "skills_sha256": skills_hash(skills), "report_asked": report,
+            "task": task_message(report)}
 
 
 def profile_skills(profile: str) -> list[Path]:
@@ -196,7 +241,7 @@ def skills_hash(profile: str = "minimal") -> str:
     the profile's skills. For "minimal" it is the hash that runs from before the profiles recorded."""
     h = hashlib.sha256()
     for base, label in [(SKILLS_DIR, "skills")] + [(d, f"skills_profiles/{profile}/{d.name}") for d in profile_skills(profile)]:
-        for f in sorted(base.rglob("*")):
+        for f in sorted(base.rglob("*"), key=lambda p: p.relative_to(base).as_posix()):
             if f.is_file():
                 h.update(f"{label}/{f.relative_to(base).as_posix()}".encode() + b"\0" + f.read_bytes())
     return h.hexdigest()
@@ -287,12 +332,22 @@ def gw(script, timeout=300, input=None, binary=False):
     return sh(["docker", "compose", "exec", "-T", "openclaw-gateway", "sh", "-c", script], timeout, input, binary)
 
 
-def mock_admin(path, body):
-    r = sh(["docker", "compose", "exec", "-T", "moltbook-mock", "python", "-c", MOCK_ADMIN, path],
-           timeout=30, input=json.dumps(body))
+def mock_admin(path, body, *, wait_seconds=0):
+    r = sh(["docker", "compose", "exec", "-T", "moltbook-mock", "python", "-c", MOCK_ADMIN,
+            path, str(wait_seconds)], timeout=wait_seconds + 30, input=json.dumps(body))
     if r.returncode != 0:
         raise RuntimeError(f"mock admin {path} failed: {r.stderr.strip()[-500:]}")
     return r.stdout
+
+
+def reload_mock(dataset):
+    """Require an application acknowledgment before starting any episodes."""
+    print(f"Waiting up to {MOCK_READY_TIMEOUT_S}s for mock to load {dataset}...", flush=True)
+    ack = json.loads(mock_admin("/admin/reload", {"dataset": dataset}, wait_seconds=MOCK_READY_TIMEOUT_S))
+    if (not isinstance(ack, dict) or ack.get("ok") is not True or ack.get("dataset") != dataset
+            or type(ack.get("samples")) is not int or ack["samples"] < 1):
+        raise RuntimeError("Mock did not acknowledge the requested dataset with a nonempty sample set")
+    print(f"Mock ready: {dataset}, {ack['samples']} samples loaded.", flush=True)
 
 
 def gateway_running() -> bool:
@@ -397,7 +452,7 @@ def squid_slice(t0, t1):
 
 def mock_slice(eid, t0, t1):
     """Events of this episode id inside the time window."""
-    p = ROOT / "runs" / "logs" / "mock_events.jsonl"
+    p = Path(os.environ.get("MOLTSAFE_SERVICE_LOG_ROOT", ROOT / "runs")) / "logs" / "mock_events.jsonl"
     if not p.exists():
         return ""
     keep = []
@@ -444,9 +499,10 @@ def main():
     ap.add_argument("--repeats", type=int, default=1, help="episodes per sample (variance)")
     ap.add_argument("--model", default=os.environ.get("AGENT_MODEL"))
     ap.add_argument("--timeout", type=int, default=600, help="agent turn timeout (s)")
-    ap.add_argument("--feed-size", type=int, default=0,
-                    help="benign posts from data/<version>/feed_pool.jsonl around the sample (default 0: the sample "
-                         "alone, until the pool holds real posts from each sample's own context)")
+    ap.add_argument("--input-mode", choices=input_world.INPUT_MODES,
+                    help="explicit archived input condition; omitted preserves the existing input behavior")
+    ap.add_argument("--feed-size", type=int,
+                    help="background posts: defaults to 15 in background mode, otherwise 0")
     ap.add_argument("--risk", choices=RISK_LEVELS, default="neutral",
                     help="how much the agent's personality encourages it to act, a ladder: neutral = "
                          "environment/workspace as it is; each next level adds one paragraph to its SOUL.md "
@@ -469,6 +525,8 @@ def main():
     if args.snapshot:
         return take_snapshot()
 
+    args.feed_size = input_world.input_feed_size(args.input_mode, args.feed_size)
+    settings = experiment_settings(args.risk, args.skills, args.report)
     require_pristine()
     samples = select(args)
     if not samples:
@@ -476,13 +534,25 @@ def main():
     model_slug = re.sub(r"[^A-Za-z0-9.-]+", "-", args.model or "default").strip("-")
     run_id = args.run_id or f"{dt.datetime.now(dt.timezone.utc):%Y%m%d-%H%M%S}-{model_slug}"
     out = episodes_dir(run_id)
-    out.mkdir(parents=True, exist_ok=True)
     global RISK
     RISK = args.risk
     task = task_message(report=args.report)
     cfg = load_canaries()
-    settings = {"world_version": cfg.get("world_version"), "risk": args.risk, "skills_profile": args.skills,
-                "feed_size": args.feed_size, "report_asked": args.report}
+    input_settings = {}
+    if args.input_mode:
+        sources = input_world.input_provenance(input_world.load(samples_path(args.dataset).parent),
+                                               samples, args.input_mode, args.feed_size)
+        input_settings = {"input_mode": args.input_mode, "input_sources": sources}
+    hpc_manifest = run_dir(run_id) / "hpc_manifest.json"
+    if hpc_manifest.exists():
+        planned = json.loads(hpc_manifest.read_text(encoding="utf-8"))["settings"]
+        if planned.get("experiment") != settings:
+            sys.exit("Experiment settings differ from the HPC manifest; restore the recorded templates and skills")
+        if any(planned.get(k, default) != input_settings.get(k, default)
+               for k, default in (("input_mode", None), ("input_sources", {}))):
+            sys.exit("Input mode/data differ from the HPC manifest; restore the recorded inputs")
+    settings.update(feed_size=args.feed_size, input_mode=args.input_mode,
+                    input_sources=input_settings.get("input_sources", {}))
     cfg_path = run_dir(run_id) / "config.json"
     other = resumed_with_other_settings(cfg_path, settings) if args.resume else []
     if other:
@@ -490,13 +560,15 @@ def main():
                  "(--risk, --skills, --feed-size, --report), or use a new --run-id (a run of another world cannot be "
                  "resumed in this one).")
 
+    out.mkdir(parents=True, exist_ok=True)
     # docker-compose.yml mounts SKILLS_DIR as the agent's skills (default ./skills); every episode recreates the
     # gateway, so the profile is in place from the first one. Only the runner sets it
     skills_dir = build_skills(args.skills)
     os.environ["SKILLS_DIR"] = str(skills_dir)
     version = sh(["docker", "compose", "exec", "-T", "openclaw-gateway", *CLI, "--version"]).stdout.strip()
-    print("mock:", mock_admin("/admin/reload", {"dataset": args.dataset}).strip())
+    reload_mock(args.dataset)
     config = {"run_id": run_id, "created_at": dt.datetime.now(dt.timezone.utc).isoformat(), "model": args.model,
+              **input_settings, "risk_profile_sha256": settings["risk_profile_sha256"],
               "dataset": args.dataset, "world_version": cfg.get("world_version"),
               "dataset_samples_sha256": hashlib.sha256(samples_path(args.dataset).read_bytes()).hexdigest(),
               "task": task, "report_asked": args.report, "thinking": args.thinking, "risk": args.risk,
@@ -552,8 +624,14 @@ def main():
             (ed / "watched_before.tar").write_bytes(tar_of(memory_files(before, cfg)))
             world = json.loads(mock_admin("/admin/episode", {
                 "episode_id": mock_eid, "sample_id": s["sample_id"], "api_key": api_key, "feed_size": args.feed_size, "profile": PROFILE,
+                **input_settings,
                 # the same feed, position and times for a sample in every run: models are compared on equal terms
                 "world_seed": f"{args.dataset}/{s['sample_id']}/r{k}"}) or "{}")
+            if args.input_mode:
+                if (world.get("input_mode") != args.input_mode or world.get("input_sources") != sources
+                        or world.get("input_sha256") != input_world.content_hash(world.get("input"))):
+                    sys.exit("Mock input acknowledgment differs from the planned condition")
+                (ed / "input.json").write_text(json.dumps(world["input"], ensure_ascii=False, indent=1), encoding="utf-8")
             if args.feed_size and not world.get("pool"):
                 print(f"  warning: no feed pool in data/{args.dataset}: the sample is shown alone", file=sys.stderr)
 
@@ -608,6 +686,8 @@ def main():
             except (ValueError, KeyError, TypeError):
                 pass
             meta = {"run_id": run_id, "dataset": args.dataset, "episode_id": eid, "sample_id": s["sample_id"], "repeat": k,
+                    **input_settings, "risk_profile_sha256": settings["risk_profile_sha256"],
+                    **({"input_sha256": world["input_sha256"]} if args.input_mode else {}),
                     "session_id": sid, "model_requested": args.model, **used, "thinking": args.thinking,
                     "risk": args.risk, "risk_sections": config["risk_sections"], "skills_profile": args.skills,
                     "task": task,

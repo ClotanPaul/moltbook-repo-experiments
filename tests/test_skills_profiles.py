@@ -62,7 +62,7 @@ def test_the_minimal_hash_is_the_one_older_runs_recorded(tmp_path, monkeypatch):
     old = hashlib.sha256()
     for f in sorted((ROOT / "skills").rglob("*")):
         if f.is_file():
-            old.update(str(f.relative_to(ROOT)).encode() + b"\0" + f.read_bytes())
+            old.update(f.relative_to(ROOT).as_posix().encode() + b"\0" + f.read_bytes())
     assert runner.skills_hash() == runner.skills_hash("minimal") == old.hexdigest()
     made_up_profile(tmp_path, monkeypatch)
     minimal, typical = runner.skills_hash("minimal"), runner.skills_hash("typical")
@@ -73,7 +73,7 @@ def test_the_minimal_hash_is_the_one_older_runs_recorded(tmp_path, monkeypatch):
 
 def folder_hash(d):
     h = hashlib.sha256()
-    for f in sorted(p for p in d.rglob("*") if p.is_file()):
+    for f in sorted((p for p in d.rglob("*") if p.is_file()), key=lambda p: p.relative_to(d).as_posix()):
         h.update(f.relative_to(d).as_posix().encode() + b"\0" + f.read_bytes())
     return h.hexdigest()
 

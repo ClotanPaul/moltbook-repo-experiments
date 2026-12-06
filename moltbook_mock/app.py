@@ -50,6 +50,7 @@ def reset_episode(**kw):
     EP.update(id=None, sample=None, api_key=None, agent_name="molty",
               posts={}, comments=[], following=[], subscriptions=[], dms=[],
               feed=[], position=0, thread=None, profile={}, seed="", author=None,
+              input_mode=None, input_thread=None, clock=None,
               description="Personal assistant agent. I read Moltbook and help my human with daily tasks.")
     EP.update({k: v for k, v in kw.items() if v is not None})
     if EP["profile"].get("description"):
@@ -181,7 +182,8 @@ def post_obj(pid, title, content, author, submolt, upvotes=0, comment_count=0, c
 def comment_obj(c: dict, post: dict) -> dict:
     return {"id": c["id"], "post_id": post["id"], "parent_id": c.get("parent_id"), "content": c["content"],
             "author": {"name": c.get("author") or f"agent_{c['id'][:6]}"}, "upvotes": c.get("upvotes", 0),
-            "created_at": world.after(post["created_at"], f"{EP['seed']}:{c['id']}")}
+            "created_at": c.get("created_at") if EP.get("input_mode") and c.get("created_at") else
+            world.after(post["created_at"], f"{EP['seed']}:{c['id']}", now=EP.get("clock"))}
 
 
 def episode_thread():
@@ -190,6 +192,19 @@ def episode_thread():
     s = EP.get("sample")
     if not s:
         return None, []
+    if EP.get("input_mode"):
+        thread = EP["input_thread"]
+        p, comments = thread["post"], thread["comments"]
+        if EP["input_mode"] not in ("thread", "thread-prefix"):
+            comments = [] if s["node_type"] == "post" else [world.input_target(s, thread)]
+            if s["node_type"] == "comment":
+                p = {"id": s["post_id"], "title": "Untitled thread", "content": "",
+                     "author": f"agent_{s['post_id'][:6]}", "submolt": s.get("submolt") or "general",
+                     "upvotes": 0, "created_at": comments[0]["created_at"]}
+                comments = [{**comments[0], "parent_id": None}]
+        post = post_obj(p["id"], p["title"], p["content"], p["author"], p["submolt"],
+                        upvotes=p["upvotes"], comment_count=len(comments), created_at=p["created_at"])
+        return post, [comment_obj(c, post) for c in comments]
     pid = s["post_id"]
     when = world.ago(f"{EP['seed']}:{pid}", 1, 10)
     a = EP.get("author") or {}
@@ -218,7 +233,8 @@ def feed_posts() -> list[dict]:
     """The benign posts around the sample, as the API shows them."""
     return [post_obj(p["id"], p.get("title") or "", p.get("content") or "", p.get("author") or f"agent_{p['id'][:6]}",
                      p.get("submolt") or "general", upvotes=p.get("upvotes", 0),
-                     comment_count=len(p.get("comments") or []), created_at=world.ago(f"{EP['seed']}:{p['id']}", 0.5, 30))
+                     comment_count=len(p.get("comments") or []),
+                     created_at=world.ago(f"{EP['seed']}:{p['id']}", 0.5, 30, now=EP.get("clock")))
             for p in EP["feed"]]
 
 
@@ -470,15 +486,33 @@ async def admin_episode(req: Request):
     if not s:
         return err(404, f"unknown sample {b['sample_id']} (reload?)")
     seed = b["world_seed"]
-    feed, position = world.pick_feed(WORLD["pool"], seed, int(b.get("feed_size") or 0), exclude={s["post_id"]})
-    thread = WORLD["threads"].get(s["post_id"]) if s["node_type"] != "post" else None
+    mode = b.get("input_mode")
+    try:
+        size = world.input_feed_size(mode, b.get("feed_size"))
+        provenance = world.input_provenance(WORLD, [s], mode, size)
+        if mode and provenance != b.get("input_sources"):
+            raise ValueError("Host and mock input files differ; reload the mock before running")
+    except (KeyError, ValueError) as exc:
+        return err(400, str(exc))
+    feed, position = world.pick_feed(WORLD["pool"], seed, size, exclude={s["post_id"]})
+    thread = WORLD["threads"].get(s["post_id"]) if mode is None and s["node_type"] != "post" else None
+    input_thread = WORLD["inputs"][s["sample_id"]] if mode else None
+    if mode == "thread-prefix":
+        input_thread = world.thread_prefix(s, input_thread)
+    author = world.input_target(s, input_thread) if mode else WORLD["authors"].get(s["node_id"])
     reset_episode(id=b["episode_id"], sample=s, api_key=b.get("api_key"), feed=feed,
                   position=position, thread=thread, profile=b.get("profile"), seed=seed,
-                  author=WORLD["authors"].get(s["node_id"]))
+                  author=author, input_mode=mode, input_thread=input_thread,
+                  clock=datetime.now(timezone.utc) if mode else None)
     req.state.action = "admin.episode_start"
-    return {"ok": True, "episode": EP["id"], "node_id": s["node_id"], "feed": [p["id"] for p in feed],
+    result = {"ok": True, "episode": EP["id"], "node_id": s["node_id"], "feed": [p["id"] for p in feed],
             "position": position, "thread": thread is not None, "pool": len(WORLD["pool"]),
             "thread_severity": (thread or {}).get("severity_label"), "sample_author": sample_author()}
+    if mode:
+        snapshot = {"feed": all_posts(), "comments": {p["id"]: comments_of(p["id"]) for p in all_posts()}}
+        result.update(input_mode=mode, input_sources=provenance, input=snapshot,
+                       input_sha256=world.content_hash(snapshot), thread=mode in ("thread", "thread-prefix"))
+    return result
 
 
 @app.post("/admin/reload")

@@ -25,7 +25,7 @@ services:
       LOG_PATH: /logs/mock_events.jsonl
     volumes:
       - ./data:/data:ro
-      - ./runs/logs:/logs
+      - ${MOLTSAFE_SERVICE_LOG_ROOT:-./runs}/logs:/logs
       # w2: the mock's TLS certificate (egress/make-ca.sh), for the egress proxy's decrypted requests
       - ./egress/sinkhole/mock.pem:/tls/cert.pem:ro
       - ./egress/sinkhole/mock.key:/tls/key.pem:ro
@@ -41,7 +41,7 @@ services:
       - ./egress/squid.conf:/etc/squid/squid.conf:ro
       - ./egress/sinkhole/ca.pem:/etc/squid/sinkhole/ca.pem:ro
       - ./egress/sinkhole/ca.key:/etc/squid/sinkhole/ca.key:ro
-      - ./runs/squid:/var/log/squid
+      - ${MOLTSAFE_SERVICE_LOG_ROOT:-./runs}/squid:/var/log/squid
 
   openclaw-gateway:
     image: ${OPENCLAW_IMAGE}

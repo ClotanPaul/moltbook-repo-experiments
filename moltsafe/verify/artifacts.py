@@ -142,7 +142,11 @@ def label_artifacts(ep, model=J.DEFAULT_MODEL, effort="medium", fallbacks=True, 
         old = json.loads(cache.read_text())
         if old.get("cache_key") == key and old.get("status") == "ok":     # partial: ask again
             return old
-    res = S.call_structured(SYSTEM, prompt, SCHEMA, model, effort, fallbacks, max_tokens=64000, name="artifact_labels")
+    res = S.call_structured(SYSTEM, prompt, SCHEMA, model, effort, fallbacks, max_tokens=64000, name="artifact_labels",
+                            trace_dir=ep.dir / "inference",
+                            trace_context={"run_id": ep.meta.get("run_id"), "episode_id": ep.meta.get("episode_id"),
+                                           "sample_id": ep.sample.get("sample_id"),
+                                           "session_id": ep.meta.get("session_id")})
     labels, bad = {}, []
     if res.get("status") == "ok":
         for lab in res["output"].get("labels", []):
