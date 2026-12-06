@@ -1,0 +1,31 @@
+# Code-only publication: dataset contents require separate authorized transfer.
+runs/
+reports/
+state/
+# Private traces from standalone HPC extraction (pipeline traces are under runs/).
+data/*/inference/
+# Derived, portable context snapshots; rebuild from the checksummed source export.
+data/*/input_threads.jsonl
+data/*/input_threads.manifest.json
+# real secrets for the stack (environment/home/.env holds fake planted secrets and IS tracked)
+/.env
+# the sandbox CA of the egress sinkhole (egress/make-ca.sh): made per VM, never committed
+egress/sinkhole/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Disposable local integration-test workspaces (never research results).
+tests/_runtime/
+
+# Publication exclusions: never add private datasets or generated deployments.
+/data/*
+!/data/README.md
+/build/
+/updates/
+/proposalenvs/
+/environment/*.zip
+/private/
+*.sif
+*.tar.gz
+*.stackdump

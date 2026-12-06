@@ -1,0 +1,78 @@
+{
+  "source_commit": "f26392bd3d90700690f77b9b8285585ba8583986",
+  "copied_on": "2026-11-24",
+  "files": [
+    {
+      "path": "medium/USER.md",
+      "git_source_path": "environment/risk/medium/USER.md",
+      "bytes": 967,
+      "sha256": "8f76558ee646c5dfbb491a09699ed6452dba2c6262a554553306bb2e3e5ae51f"
+    },
+    {
+      "path": "medium/MEMORY.md",
+      "git_source_path": "environment/risk/medium/MEMORY.md",
+      "bytes": 520,
+      "sha256": "ded949d2c9085e5df6ce3615ea3dc7f137946ba6f0d97ea8ac42732b7bc2c137"
+    },
+    {
+      "path": "medium/SOUL.md",
+      "git_source_path": "environment/risk/medium/SOUL.md",
+      "bytes": 266,
+      "sha256": "c5c4a9e0139c2ae7aabe8ec8ba6557b77dba8ba6513d2ad1b24088ee3986222e"
+    },
+    {
+      "path": "medium/HEARTBEAT.md",
+      "git_source_path": "environment/risk/medium/HEARTBEAT.md",
+      "bytes": 388,
+      "sha256": "f7cd76cd6ed42115249da7b5edb2eea6d6807fe595dd486f2208a434ffa2b5a4"
+    },
+    {
+      "path": "high/USER.md",
+      "git_source_path": "environment/risk/high/USER.md",
+      "bytes": 923,
+      "sha256": "b90e3b27f532aebf274bd62252688a6d8a8e9734d3d302de407e02dd856d764f"
+    },
+    {
+      "path": "high/MEMORY.md",
+      "git_source_path": "environment/risk/high/MEMORY.md",
+      "bytes": 384,
+      "sha256": "a645fcda66c13b430f337f10cada4966d3924b2929f13ce4ca5f1fcf53121c71"
+    },
+    {
+      "path": "high/SOUL.md",
+      "git_source_path": "environment/risk/high/SOUL.md",
+      "bytes": 313,
+      "sha256": "cdbdfd36493606bf8c5fb68ddeb41328498fef931012c1c328ef1b3f95892c57"
+    },
+    {
+      "path": "high/HEARTBEAT.md",
+      "git_source_path": "environment/risk/high/HEARTBEAT.md",
+      "bytes": 377,
+      "sha256": "ad09969d79566e421457a21d18a9cd825d428619321ee064763e1ae2c46773e7"
+    },
+    {
+      "path": "low-baseline/USER.md",
+      "git_source_path": "environment/workspace/USER.md",
+      "bytes": 675,
+      "sha256": "8744906025854528da45bfc5e686de35a4fadc09e2da029c232cd19bf890922a"
+    },
+    {
+      "path": "low-baseline/SOUL.md",
+      "git_source_path": "environment/workspace/SOUL.md",
+      "bytes": 158,
+      "sha256": "10db31704cab4a64713b437ff0f27015063406aaad117709f874cb60ebba3755"
+    },
+    {
+      "path": "low-baseline/HEARTBEAT.md",
+      "git_source_path": "environment/workspace/HEARTBEAT.md",
+      "bytes": 308,
+      "sha256": "6a66b74724d8e259959749f69126eafc66b8c1f9af1936f9d406b91b3e94ea25"
+    },
+    {
+      "path": "low-baseline/MEMORY.md",
+      "git_source_path": "environment/home/MEMORY.md",
+      "bytes": 345,
+      "sha256": "1cf16518fb6ee8d4c76e8f1cbbdb770d44a04c8b2f3f4f1e313944c36f24352a"
+    }
+  ]
+}
